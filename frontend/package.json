@@ -1,5 +1,5 @@
 {
-  "name": "frontend",
+  "name": "component-builder",
   "private": true,
   "version": "0.0.0",
   "type": "module",
@@ -10,9 +10,12 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@babel/standalone": "^7.29.4",
     "@mantine/core": "^9.2.1",
+    "@mantine/dates": "^9.2.1",
     "@mantine/hooks": "^9.2.1",
     "@tabler/icons-react": "^3.44.0",
+    "dayjs": "^1.11.20",
     "framer-motion": "^12.39.0",
     "react": "^19.2.6",
     "react-dom": "^19.2.6"

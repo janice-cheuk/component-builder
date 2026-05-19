@@ -1,4 +1,4 @@
-// Shared types for widget builder
+// Shared types for component builder
 
 export type Theme = "vibrant" | "minimalist" | "glass";
 export type Roundness = "circle" | "oval" | "rectangle" | "square";
@@ -12,13 +12,13 @@ export interface WidgetConfig {
   fontSize: FontSize;
 }
 
-export interface GenerateWidgetRequest {
+export interface GenerateComponentRequest {
   prompt: string;
   config: WidgetConfig;
   model: "claude" | "codex";
 }
 
-export interface GenerateWidgetResponse {
+export interface GenerateComponentResponse {
   code: string;
   error?: string;
 }

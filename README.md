@@ -1,10 +1,10 @@
-# Chat Widget Builder
+# Component Builder
 
-A lo-fi prototype for building custom chat widgets using AI-generated components with a predefined primitive library.
+A lo-fi prototype for building custom chat components using AI-generated code with a predefined primitive library.
 
 ## Overview
 
-This prototype enables customers to prompt Claude or GPT-4 (Codex) to generate custom widgets using a primitive library that inherits chat widget styling (themes, roundness, brand colors, WCAG compliance).
+This prototype enables customers to prompt Claude or GPT-4 (Codex) to generate custom components using a primitive library that inherits chat widget styling (themes, roundness, brand colors, WCAG compliance).
 
 ## Architecture
 
@@ -15,7 +15,7 @@ This prototype enables customers to prompt Claude or GPT-4 (Codex) to generate c
 - **Roundness**: Four levels (Circle, Oval, Rectangle, Square)
 
 ### Phase 2: Agent Backend
-- Express server with `/api/generate-widget` endpoint
+- Express server with `/api/generate-component` endpoint
 - Integrates with Claude (Anthropic API) and GPT-4 (OpenAI API)
 - Loads primitive library documentation as system context
 - Returns generated React JSX code
@@ -80,8 +80,8 @@ Frontend runs on `http://localhost:5173`
 
 1. **Configure Theme**: Select theme (Vibrant/Minimalist/Glass), brand color, roundness, and font settings
 2. **Select Model**: Choose between Claude or GPT-4
-3. **Enter Prompt**: Describe the widget you want (e.g., "Create a flight selector with departure time, airline name, and price")
-4. **Generate**: Click "Generate Widget"
+3. **Enter Prompt**: Describe the component you want (e.g., "Create a flight selector with departure time, airline name, and price")
+4. **Generate**: Click "Generate Component"
 5. **Preview**: View the live rendered widget or inspect the generated code
 
 ## Primitive Library
@@ -131,7 +131,7 @@ chat-widget-builder/
 ├── backend/
 │   ├── src/
 │   │   ├── server.ts              # Express server
-│   │   └── generate-widget.ts     # AI generation logic
+│   │   └── generate-component.ts     # AI generation logic
 │   ├── package.json
 │   └── tsconfig.json
 ├── frontend/
@@ -150,7 +150,7 @@ chat-widget-builder/
 │   │   ├── utils/
 │   │   │   └── colors.ts          # WCAG color utilities
 │   │   ├── components/
-│   │   │   └── WidgetBuilder.tsx  # Main UI
+│   │   │   └── ComponentBuilder.tsx  # Main UI
 │   │   ├── types.ts
 │   │   └── App.tsx
 │   ├── package.json
@@ -168,6 +168,6 @@ chat-widget-builder/
 ## Limitations
 
 - Dynamic code execution uses `new Function()` - not suitable for production without sandboxing
-- No persistent storage - generated widgets reset on refresh
+- No persistent storage - generated components reset on refresh
 - Primitive library is finite - AI cannot create custom components outside the library
 - API keys required for both Claude and GPT-4 access

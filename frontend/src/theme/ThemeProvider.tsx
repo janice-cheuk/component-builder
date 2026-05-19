@@ -1,9 +1,10 @@
 import React, { createContext, useContext, useMemo } from 'react';
-import { MantineProvider, createTheme, MantineTheme } from '@mantine/core';
-import { Theme, Roundness, WidgetConfig } from '../types';
+import { MantineProvider, createTheme } from '@mantine/core';
+import type { WidgetConfig } from '../types';
 import { pickTextColor, darken, getInteractiveColor } from '../utils/colors';
 
 // Roundness tokens (from chat widget config)
+// Following Figma specs: Oval=16px, Circle=24px, Rectangle=12px, Square=4px for buttons
 const ROUNDNESS_VALUES = {
   circle: {
     container: 24,
@@ -13,21 +14,21 @@ const ROUNDNESS_VALUES = {
   },
   oval: {
     container: 16,
-    button: 12,
-    input: 12,
+    button: 16,
+    input: 16,
     card: 16,
   },
   rectangle: {
-    container: 8,
-    button: 6,
-    input: 6,
-    card: 8,
+    container: 12,
+    button: 12,
+    input: 12,
+    card: 12,
   },
   square: {
-    container: 0,
-    button: 0,
-    input: 0,
-    card: 0,
+    container: 4,
+    button: 4,
+    input: 4,
+    card: 4,
   },
 };
 
@@ -130,7 +131,7 @@ export const WidgetThemeProvider: React.FC<WidgetThemeProviderProps> = ({ config
     };
   }, [config]);
 
-  // Create Mantine theme from widget config
+  // Create Mantine theme from component config
   const mantineTheme = useMemo(() => {
     return createTheme({
       fontFamily: config.fontFamily,

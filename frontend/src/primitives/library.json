@@ -42,7 +42,7 @@
         "code": "<Card selectable selected onClick={() => console.log('selected')}>\n  <Stack gap=\"sm\">\n    <Text variant=\"heading\">Economy Class</Text>\n    <Text variant=\"body\">1 carry-on bag included</Text>\n    <Badge color=\"brand\">Popular</Badge>\n    <Text variant=\"heading\" size=\"lg\">$299</Text>\n  </Stack>\n</Card>"
       }
     ],
-    "wcag": "Selected border meets ≥3:1 contrast vs surface. Text inside card must meet ≥4.5:1 vs card background."
+    "wcag": "Selected border meets \u22653:1 contrast vs surface. Text inside card must meet \u22654.5:1 vs card background."
   },
   "Stack": {
     "description": "Vertical layout container with consistent spacing between children.",
@@ -155,49 +155,93 @@
     ]
   },
   "Button": {
-    "description": "Button component with brand color integration. Primary variant uses brand color (auto-adjusted for WCAG compliance). Automatically inherits roundness from theme.",
-    "import": "import { Button } from './primitives';",
+    "description": "Button component matching Chat Widget design specs. Supports 4 variants (Primary, Secondary, Text, AI), 3 sizes (Small, Base, Large), compact mode, icons, and focus ring for accessibility. Automatically inherits roundness from theme.",
+    "import": "import { Button } from \"./primitives\";",
     "props": {
       "children": {
         "type": "ReactNode",
         "required": true,
-        "description": "Button label"
+        "description": "Button label text"
       },
       "variant": {
-        "type": "'primary' | 'secondary' | 'text'",
+        "type": "'primary' | 'secondary' | 'text' | 'ai'",
         "required": false,
         "default": "primary",
-        "description": "Visual style (primary=brand color, secondary=neutral, text=transparent)"
+        "description": "Four variants of buttons are available. Options available are Primary, Secondary, Text and AI."
       },
       "size": {
         "type": "'sm' | 'md' | 'lg'",
         "required": false,
         "default": "md",
-        "description": "Button size"
+        "description": "Select the size of the button. Options available are Small, Base and Large. Large should be avoided in most cases."
       },
       "onClick": {
         "type": "() => void",
         "required": false,
         "description": "Click handler"
       },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Three states for buttons are available, these are base, hover and disabled."
+      },
       "fullWidth": {
         "type": "boolean",
         "required": false,
         "default": false,
-        "description": "Makes button stretch to full width"
+        "description": "Makes button stretch to full container width"
+      },
+      "compact": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Optionally toggle compact to reduce padding in the button. Compact should be used when space is a limitation or to match heights of smaller elements like tags."
+      },
+      "leftIcon": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Buttons support an icon on the left and right sides. Both may be used at the same time and support Tabler icons."
+      },
+      "rightIcon": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Icon displayed on the right side of button text (supports Tabler icons)"
+      },
+      "showFocusRing": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Toggle on and off a focus ring for demonstrating keyboard accessibility in prototypes."
       }
     },
     "examples": [
       {
-        "name": "Primary button",
-        "code": "<Button variant=\"primary\" onClick={() => console.log('clicked')}>Book Flight</Button>"
+        "name": "Button variants",
+        "code": "<Group gap=\"md\">\n  <Button variant=\"primary\">Primary</Button>\n  <Button variant=\"secondary\">Secondary</Button>\n  <Button variant=\"text\">Text</Button>\n  <Button variant=\"ai\">AI</Button>\n</Group>"
       },
       {
-        "name": "Secondary button",
-        "code": "<Button variant=\"secondary\">Cancel</Button>"
+        "name": "Button sizes",
+        "code": "<Group gap=\"md\">\n  <Button size=\"sm\">Small</Button>\n  <Button size=\"md\">Base</Button>\n  <Button size=\"lg\">Large</Button>\n</Group>"
+      },
+      {
+        "name": "Button states",
+        "code": "<Group gap=\"md\">\n  <Button>Active</Button>\n  <Button disabled>Disabled</Button>\n</Group>"
+      },
+      {
+        "name": "Compact buttons",
+        "code": "<Group gap=\"md\">\n  <Button size=\"sm\" compact>Small Compact</Button>\n  <Button size=\"md\" compact>Base Compact</Button>\n  <Button size=\"lg\" compact>Large Compact</Button>\n</Group>"
+      },
+      {
+        "name": "Focus ring (accessibility)",
+        "code": "<Button showFocusRing>Focus Ring Enabled</Button>"
+      },
+      {
+        "name": "Buttons with icons",
+        "code": "<Group gap=\"md\">\n  <Button leftIcon={<IconPlus size={16} />}>Add Item</Button>\n  <Button rightIcon={<IconChevronDown size={16} />}>Dropdown</Button>\n  <Button leftIcon={<IconPlus size={16} />} rightIcon={<IconChevronDown size={16} />}>Both Icons</Button>\n</Group>"
       }
     ],
-    "wcag": "Primary button background meets ≥3:1 contrast vs surface. Text auto-adjusts to white or black for ≥4.5:1 contrast."
+    "wcag": "Primary button background meets \u22653:1 contrast vs surface. Text auto-adjusts to white or black for \u22654.5:1 contrast. Focus ring provides clear keyboard focus indicator."
   },
   "Badge": {
     "description": "Badge component for labels, tags, and status indicators. Brand color variant uses theme brand color.",
@@ -266,13 +310,190 @@
     "examples": [
       {
         "name": "Flight option item",
-        "code": "<SelectableListItem\n  selected\n  onClick={() => console.log('selected')}\n  trailingContent={<Badge color=\"success\">On time</Badge>}\n>\n  <Stack gap=\"xs\">\n    <Text variant=\"heading\">UA 1234</Text>\n    <Text variant=\"body\">San Francisco (SFO) → New York (JFK)</Text>\n    <Text variant=\"caption\">Departs 9:00 AM</Text>\n  </Stack>\n</SelectableListItem>"
+        "code": "<SelectableListItem\n  selected\n  onClick={() => console.log('selected')}\n  trailingContent={<Badge color=\"success\">On time</Badge>}\n>\n  <Stack gap=\"xs\">\n    <Text variant=\"heading\">UA 1234</Text>\n    <Text variant=\"body\">San Francisco (SFO) \u2192 New York (JFK)</Text>\n    <Text variant=\"caption\">Departs 9:00 AM</Text>\n  </Stack>\n</SelectableListItem>"
       },
       {
         "name": "Product option",
         "code": "<SelectableListItem\n  onClick={() => console.log('selected')}\n  trailingContent={<Text variant=\"heading\">$399</Text>}\n>\n  <Stack gap=\"xs\">\n    <Text variant=\"heading\">Premium Suite</Text>\n    <Text variant=\"body\">King bed, ocean view</Text>\n  </Stack>\n</SelectableListItem>"
       }
     ],
-    "wcag": "Selected border and background tint meet ≥3:1 contrast vs surface."
+    "wcag": "Selected border and background tint meet \u22653:1 contrast vs surface."
+  },
+  "Grid": {
+    "description": "2D grid layout for seat selection (airline seats, theater seating). Supports multiple cell states, aisle gaps, and automatic legend. Inherits roundness for cells and brand color for selected state.",
+    "import": "import { Grid } from './primitives';",
+    "props": {
+      "cells": {
+        "type": "GridCell[]",
+        "required": true,
+        "description": "Array of cell objects with id, row, col, state, and optional label"
+      },
+      "rows": {
+        "type": "string[]",
+        "required": true,
+        "description": "Row labels (e.g., ['A', 'B', 'C'])"
+      },
+      "columns": {
+        "type": "number",
+        "required": true,
+        "description": "Number of columns in the grid"
+      },
+      "aisleAfter": {
+        "type": "number[]",
+        "required": false,
+        "default": [],
+        "description": "Column numbers after which to add aisle gaps (e.g., [3] adds gap after column 3)"
+      },
+      "onCellClick": {
+        "type": "(cell: GridCell) => void",
+        "required": false,
+        "description": "Callback when a cell is clicked (only fires for available/selected cells)"
+      },
+      "legend": {
+        "type": "boolean",
+        "required": false,
+        "default": true,
+        "description": "Show legend explaining cell states"
+      }
+    },
+    "examples": [
+      {
+        "name": "Airline seat map",
+        "code": "<Grid\n  rows={['A', 'B', 'C']}\n  columns={6}\n  aisleAfter={[3]}\n  cells={[\n    { id: 'A1', row: 'A', col: 1, state: 'available' },\n    { id: 'A2', row: 'A', col: 2, state: 'occupied' },\n    { id: 'A3', row: 'A', col: 3, state: 'available' },\n    { id: 'A4', row: 'A', col: 4, state: 'selected' },\n    { id: 'A5', row: 'A', col: 5, state: 'premium' },\n    { id: 'A6', row: 'A', col: 6, state: 'available' },\n  ]}\n  onCellClick={(cell) => console.log('Selected:', cell)}\n/>"
+      }
+    ],
+    "wcag": "Selected cells meet \u22653:1 contrast with brand color background. Premium cells use high-contrast yellow (#FCD34D) with dark text."
+  },
+  "Carousel": {
+    "description": "Image carousel with navigation arrows, dot indicators, and optional auto-play. Perfect for product images, hotel rooms, or photo galleries. Inherits roundness for image container and brand color for active dot.",
+    "import": "import { Carousel } from './primitives';",
+    "props": {
+      "slides": {
+        "type": "CarouselSlide[]",
+        "required": true,
+        "description": "Array of slides with image URL, caption, and alt text"
+      },
+      "autoPlay": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Auto-advance slides"
+      },
+      "interval": {
+        "type": "number",
+        "required": false,
+        "default": 3000,
+        "description": "Auto-play interval in milliseconds"
+      },
+      "showDots": {
+        "type": "boolean",
+        "required": false,
+        "default": true,
+        "description": "Show dot indicators below carousel"
+      },
+      "showArrows": {
+        "type": "boolean",
+        "required": false,
+        "default": true,
+        "description": "Show navigation arrows"
+      },
+      "height": {
+        "type": "number",
+        "required": false,
+        "default": 300,
+        "description": "Carousel height in pixels"
+      }
+    },
+    "examples": [
+      {
+        "name": "Product gallery",
+        "code": "<Carousel\n  slides={[\n    { id: '1', image: 'https://via.placeholder.com/600x300', caption: 'Ocean View Room' },\n    { id: '2', image: 'https://via.placeholder.com/600x300', caption: 'King Bed' },\n    { id: '3', image: 'https://via.placeholder.com/600x300', caption: 'Balcony' },\n  ]}\n  height={300}\n  autoPlay\n/>"
+      }
+    ],
+    "wcag": "Arrow buttons meet \u22653:1 contrast vs background. Active dot uses brand color with \u22653:1 contrast vs surface."
+  },
+  "Stepper": {
+    "description": "Progress indicator for multi-step flows (booking, checkout, onboarding). Shows completed, active, and upcoming steps with connecting lines. Inherits brand color for completed/active steps.",
+    "import": "import { Stepper } from './primitives';",
+    "props": {
+      "steps": {
+        "type": "StepperStep[]",
+        "required": true,
+        "description": "Array of steps with label and optional description"
+      },
+      "activeStep": {
+        "type": "number",
+        "required": true,
+        "description": "Current active step index (0-based)"
+      },
+      "completedSteps": {
+        "type": "number[]",
+        "required": false,
+        "default": [],
+        "description": "Array of completed step indices"
+      },
+      "orientation": {
+        "type": "'horizontal' | 'vertical'",
+        "required": false,
+        "default": "horizontal",
+        "description": "Layout orientation"
+      }
+    },
+    "examples": [
+      {
+        "name": "Booking flow",
+        "code": "<Stepper\n  steps={[\n    { label: 'Select Flight', description: 'Choose your departure' },\n    { label: 'Choose Seats', description: 'Pick your seats' },\n    { label: 'Payment', description: 'Complete purchase' },\n  ]}\n  activeStep={1}\n  completedSteps={[0]}\n/>"
+      }
+    ],
+    "wcag": "Completed/active step circles use brand color meeting \u22653:1 contrast. Step numbers/checkmarks meet \u22654.5:1 contrast vs circle background."
+  },
+  "DatePicker": {
+    "description": "Calendar date picker with chat widget theming. Based on Mantine DatePicker with automatic brand color and roundness inheritance for selected dates and input field.",
+    "import": "import { DatePicker } from './primitives';",
+    "props": {
+      "value": {
+        "type": "Date",
+        "required": false,
+        "description": "Selected date value"
+      },
+      "onChange": {
+        "type": "(value: Date | null) => void",
+        "required": false,
+        "description": "Callback when date is selected"
+      },
+      "placeholder": {
+        "type": "string",
+        "required": false,
+        "default": "Select date",
+        "description": "Input placeholder text"
+      },
+      "label": {
+        "type": "string",
+        "required": false,
+        "description": "Input label"
+      },
+      "minDate": {
+        "type": "Date",
+        "required": false,
+        "description": "Minimum selectable date"
+      },
+      "maxDate": {
+        "type": "Date",
+        "required": false,
+        "description": "Maximum selectable date"
+      },
+      "excludeDate": {
+        "type": "(date: Date) => boolean",
+        "required": false,
+        "description": "Function to exclude specific dates"
+      }
+    },
+    "examples": [
+      {
+        "name": "Appointment scheduler",
+        "code": "<DatePicker\n  label=\"Select appointment date\"\n  placeholder=\"Pick a date\"\n  minDate={new Date()}\n  onChange={(date) => console.log('Selected:', date)}\n/>"
+      }
+    ],
+    "wcag": "Selected date meets \u22653:1 contrast with brand color background. Input focus border uses brand color at \u22653:1."
   }
 }

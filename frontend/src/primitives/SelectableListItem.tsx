@@ -2,7 +2,6 @@ import React from 'react';
 import { Box } from '@mantine/core';
 import { useWidgetTheme } from '../theme/ThemeProvider';
 import { Group } from './Group';
-import { Stack } from './Stack';
 
 export interface SelectableListItemProps {
   children: React.ReactNode;
@@ -59,12 +58,12 @@ export const SelectableListItem: React.FC<SelectableListItemProps> = ({
         ...selectedStyles,
         ...style,
       }}
-      onMouseEnter={(e) => {
+      onMouseEnter={(e: React.MouseEvent<HTMLDivElement>) => {
         if (onClick && !selected) {
           Object.assign(e.currentTarget.style, hoverStyles);
         }
       }}
-      onMouseLeave={(e) => {
+      onMouseLeave={(e: React.MouseEvent<HTMLDivElement>) => {
         if (onClick && !selected) {
           Object.assign(e.currentTarget.style, {
             backgroundColor: '#FFFFFF',

@@ -44,7 +44,7 @@ export const Card: React.FC<CardProps> = ({
     border: '1px solid rgba(0, 0, 0, 0.08)',
     transition: 'all 0.2s ease',
     cursor: selectable ? 'pointer' : 'default',
-    backdropFilter: theme.themeStyle.backdropFilter,
+    ...('backdropFilter' in theme.themeStyle ? { backdropFilter: theme.themeStyle.backdropFilter } : {}),
   };
 
   const hoverStyles: React.CSSProperties = selectable
@@ -77,12 +77,12 @@ export const Card: React.FC<CardProps> = ({
         ...selectedStyles,
         ...style,
       }}
-      onMouseEnter={(e) => {
+      onMouseEnter={(e: React.MouseEvent<HTMLDivElement>) => {
         if (selectable && !selected) {
           Object.assign(e.currentTarget.style, hoverStyles);
         }
       }}
-      onMouseLeave={(e) => {
+      onMouseLeave={(e: React.MouseEvent<HTMLDivElement>) => {
         if (selectable && !selected) {
           Object.assign(e.currentTarget.style, {
             borderColor: 'rgba(0, 0, 0, 0.08)',

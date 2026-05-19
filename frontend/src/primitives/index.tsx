@@ -19,3 +19,15 @@ export type { BadgeProps } from './Badge';
 
 export { SelectableListItem } from './SelectableListItem';
 export type { SelectableListItemProps } from './SelectableListItem';
+
+export { Grid } from './Grid';
+export type { GridProps, GridCell } from './Grid';
+
+export { Carousel } from './Carousel';
+export type { CarouselProps, CarouselSlide } from './Carousel';
+
+export { Stepper } from './Stepper';
+export type { StepperProps, StepperStep } from './Stepper';
+
+export { DatePicker } from './DatePicker';
+export type { DatePickerProps } from './DatePicker';
