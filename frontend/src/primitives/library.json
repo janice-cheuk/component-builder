@@ -1,0 +1,278 @@
+{
+  "Card": {
+    "description": "Container component with optional selectable states and theme-aware styling. Automatically inherits roundness and applies shadow based on theme (Vibrant=stronger, Minimalist=subtle, Glass=none).",
+    "import": "import { Card } from './primitives';",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Content to display inside the card"
+      },
+      "selectable": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Enables hover and selected states for interactive cards"
+      },
+      "selected": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Shows selected state with brand-colored border"
+      },
+      "onClick": {
+        "type": "() => void",
+        "required": false,
+        "description": "Click handler when card is selectable"
+      },
+      "padding": {
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "default": "md",
+        "description": "Internal padding (sm=12px, md=16px, lg=24px)"
+      }
+    },
+    "examples": [
+      {
+        "name": "Basic card",
+        "code": "<Card padding=\"md\">\n  <Text variant=\"heading\">Card Title</Text>\n  <Text variant=\"body\">Card content here</Text>\n</Card>"
+      },
+      {
+        "name": "Selectable option card",
+        "code": "<Card selectable selected onClick={() => console.log('selected')}>\n  <Stack gap=\"sm\">\n    <Text variant=\"heading\">Economy Class</Text>\n    <Text variant=\"body\">1 carry-on bag included</Text>\n    <Badge color=\"brand\">Popular</Badge>\n    <Text variant=\"heading\" size=\"lg\">$299</Text>\n  </Stack>\n</Card>"
+      }
+    ],
+    "wcag": "Selected border meets ≥3:1 contrast vs surface. Text inside card must meet ≥4.5:1 vs card background."
+  },
+  "Stack": {
+    "description": "Vertical layout container with consistent spacing between children.",
+    "import": "import { Stack } from './primitives';",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Items to stack vertically"
+      },
+      "gap": {
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+        "required": false,
+        "default": "md",
+        "description": "Spacing between items (xs=4px, sm=8px, md=12px, lg=16px, xl=24px)"
+      },
+      "align": {
+        "type": "'flex-start' | 'center' | 'flex-end' | 'stretch'",
+        "required": false,
+        "default": "stretch",
+        "description": "Horizontal alignment of items"
+      }
+    },
+    "examples": [
+      {
+        "name": "Basic stack",
+        "code": "<Stack gap=\"md\">\n  <Text variant=\"heading\">Title</Text>\n  <Text variant=\"body\">Description</Text>\n  <Button variant=\"primary\">Action</Button>\n</Stack>"
+      }
+    ]
+  },
+  "Group": {
+    "description": "Horizontal layout container with consistent spacing between children.",
+    "import": "import { Group } from './primitives';",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Items to arrange horizontally"
+      },
+      "gap": {
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+        "required": false,
+        "default": "md",
+        "description": "Spacing between items (xs=4px, sm=8px, md=12px, lg=16px, xl=24px)"
+      },
+      "justify": {
+        "type": "'flex-start' | 'center' | 'flex-end' | 'space-between'",
+        "required": false,
+        "default": "flex-start",
+        "description": "Horizontal distribution of items"
+      },
+      "align": {
+        "type": "'flex-start' | 'center' | 'flex-end'",
+        "required": false,
+        "default": "center",
+        "description": "Vertical alignment of items"
+      }
+    },
+    "examples": [
+      {
+        "name": "Basic group",
+        "code": "<Group gap=\"md\" justify=\"space-between\">\n  <Text variant=\"heading\">Item</Text>\n  <Badge>New</Badge>\n</Group>"
+      }
+    ]
+  },
+  "Text": {
+    "description": "Text component with semantic variants. Automatically inherits font family from theme.",
+    "import": "import { Text } from './primitives';",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Text content"
+      },
+      "variant": {
+        "type": "'heading' | 'body' | 'caption' | 'label'",
+        "required": false,
+        "default": "body",
+        "description": "Semantic text style"
+      },
+      "size": {
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "description": "Size override (inherits from theme by default)"
+      },
+      "weight": {
+        "type": "'normal' | 'medium' | 'bold'",
+        "required": false,
+        "description": "Font weight override"
+      },
+      "color": {
+        "type": "string",
+        "required": false,
+        "description": "Text color (hex or CSS color)"
+      }
+    },
+    "examples": [
+      {
+        "name": "Heading text",
+        "code": "<Text variant=\"heading\" size=\"lg\">Large Heading</Text>"
+      },
+      {
+        "name": "Body text",
+        "code": "<Text variant=\"body\">Regular body text with normal weight.</Text>"
+      },
+      {
+        "name": "Caption text",
+        "code": "<Text variant=\"caption\">Small muted caption text</Text>"
+      }
+    ]
+  },
+  "Button": {
+    "description": "Button component with brand color integration. Primary variant uses brand color (auto-adjusted for WCAG compliance). Automatically inherits roundness from theme.",
+    "import": "import { Button } from './primitives';",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Button label"
+      },
+      "variant": {
+        "type": "'primary' | 'secondary' | 'text'",
+        "required": false,
+        "default": "primary",
+        "description": "Visual style (primary=brand color, secondary=neutral, text=transparent)"
+      },
+      "size": {
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "default": "md",
+        "description": "Button size"
+      },
+      "onClick": {
+        "type": "() => void",
+        "required": false,
+        "description": "Click handler"
+      },
+      "fullWidth": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Makes button stretch to full width"
+      }
+    },
+    "examples": [
+      {
+        "name": "Primary button",
+        "code": "<Button variant=\"primary\" onClick={() => console.log('clicked')}>Book Flight</Button>"
+      },
+      {
+        "name": "Secondary button",
+        "code": "<Button variant=\"secondary\">Cancel</Button>"
+      }
+    ],
+    "wcag": "Primary button background meets ≥3:1 contrast vs surface. Text auto-adjusts to white or black for ≥4.5:1 contrast."
+  },
+  "Badge": {
+    "description": "Badge component for labels, tags, and status indicators. Brand color variant uses theme brand color.",
+    "import": "import { Badge } from './primitives';",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Badge content"
+      },
+      "color": {
+        "type": "'brand' | 'neutral' | 'success' | 'warning' | 'error'",
+        "required": false,
+        "default": "neutral",
+        "description": "Color variant"
+      },
+      "size": {
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "default": "md",
+        "description": "Badge size"
+      }
+    },
+    "examples": [
+      {
+        "name": "Brand badge",
+        "code": "<Badge color=\"brand\">Popular</Badge>"
+      },
+      {
+        "name": "Success badge",
+        "code": "<Badge color=\"success\">Available</Badge>"
+      }
+    ]
+  },
+  "SelectableListItem": {
+    "description": "Rich list item component for selectable options with leading/trailing content. Automatically inherits roundness and brand color for selected state.",
+    "import": "import { SelectableListItem } from './primitives';",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Main content (text or custom elements)"
+      },
+      "selected": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Shows selected state with brand color background tint and border"
+      },
+      "onClick": {
+        "type": "() => void",
+        "required": false,
+        "description": "Click handler"
+      },
+      "leadingContent": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Content before main text (icon, image, avatar)"
+      },
+      "trailingContent": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Content after main text (badge, price, icon)"
+      }
+    },
+    "examples": [
+      {
+        "name": "Flight option item",
+        "code": "<SelectableListItem\n  selected\n  onClick={() => console.log('selected')}\n  trailingContent={<Badge color=\"success\">On time</Badge>}\n>\n  <Stack gap=\"xs\">\n    <Text variant=\"heading\">UA 1234</Text>\n    <Text variant=\"body\">San Francisco (SFO) → New York (JFK)</Text>\n    <Text variant=\"caption\">Departs 9:00 AM</Text>\n  </Stack>\n</SelectableListItem>"
+      },
+      {
+        "name": "Product option",
+        "code": "<SelectableListItem\n  onClick={() => console.log('selected')}\n  trailingContent={<Text variant=\"heading\">$399</Text>}\n>\n  <Stack gap=\"xs\">\n    <Text variant=\"heading\">Premium Suite</Text>\n    <Text variant=\"body\">King bed, ocean view</Text>\n  </Stack>\n</SelectableListItem>"
+      }
+    ],
+    "wcag": "Selected border and background tint meet ≥3:1 contrast vs surface."
+  }
+}
