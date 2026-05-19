@@ -6,10 +6,10 @@ import * as Primitives from '../primitives';
 import primitiveLibrary from '../primitives/library.json';
 import * as Babel from '@babel/standalone';
 
-const { Card, Stack, Group, Text, Button, Badge, SelectableListItem, Grid, Carousel, Stepper, DatePicker } = Primitives;
+const { Card, Stack, Group, Text, Button, IconButton, Badge, SelectableListItem, Grid, Carousel, Stepper, DatePicker } = Primitives;
 
 const COMPONENT_CATEGORIES = {
-  'Controls': ['Button', 'Badge', 'SelectableListItem', 'DatePicker'],
+  'Controls': ['Button', 'IconButton', 'Badge', 'SelectableListItem', 'DatePicker'],
   'Layout': ['Card', 'Stack', 'Group', 'Grid'],
   'Typography': ['Text'],
   'Content': ['Carousel', 'Stepper'],

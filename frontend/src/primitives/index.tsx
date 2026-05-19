@@ -31,3 +31,6 @@ export type { StepperProps, StepperStep } from './Stepper';
 
 export { DatePicker } from './DatePicker';
 export type { DatePickerProps } from './DatePicker';
+
+export { IconButton } from './IconButton';
+export type { IconButtonProps } from './IconButton';

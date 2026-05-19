@@ -243,6 +243,70 @@
     ],
     "wcag": "Primary button background meets \u22653:1 contrast vs surface. Text auto-adjusts to white or black for \u22654.5:1 contrast. Focus ring provides clear keyboard focus indicator."
   },
+  "IconButton": {
+    "description": "Icon-only button component matching Chat Widget design specs. Supports 4 variants (Primary, Secondary, Plain, Subtle), 3 sizes (Small, Base, Large), and compact mode. Automatically inherits roundness from theme.",
+    "import": "import { IconButton } from \"./primitives\";",
+    "props": {
+      "children": {
+        "type": "ReactNode",
+        "required": true,
+        "description": "Icon content (use Tabler icons)"
+      },
+      "variant": {
+        "type": "'primary' | 'secondary' | 'plain' | 'subtle'",
+        "required": false,
+        "default": "primary",
+        "description": "Four variants of icon buttons are available. Options available are Primary, Secondary, Plain (Grey) and Subtle (Blue)."
+      },
+      "size": {
+        "type": "'sm' | 'md' | 'lg'",
+        "required": false,
+        "default": "md",
+        "description": "Select the size of the icon button. Options available are Small, Base and Large. Large should be avoided in most cases."
+      },
+      "onClick": {
+        "type": "() => void",
+        "required": false,
+        "description": "Click handler"
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Three states for icon buttons are available, these are base, hover and disabled."
+      },
+      "compact": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Optionally toggle compact to reduce padding in the icon button. Compact should be used when space is a limitation or to match heights of smaller elements like tags."
+      },
+      "aria-label": {
+        "type": "string",
+        "required": false,
+        "description": "Accessible label for screen readers (required for icon-only buttons)"
+      }
+    },
+    "examples": [
+      {
+        "name": "Icon button variants",
+        "code": "<Group gap=\"md\">\n  <IconButton variant=\"primary\" aria-label=\"Menu\"><IconDotsVertical size={16} /></IconButton>\n  <IconButton variant=\"secondary\" aria-label=\"Menu\"><IconDotsVertical size={16} /></IconButton>\n  <IconButton variant=\"plain\" aria-label=\"Menu\"><IconDotsVertical size={16} /></IconButton>\n  <IconButton variant=\"subtle\" aria-label=\"Menu\"><IconDotsVertical size={16} /></IconButton>\n</Group>"
+      },
+      {
+        "name": "Icon button sizes",
+        "code": "<Group gap=\"md\">\n  <IconButton size=\"sm\" aria-label=\"Menu\"><IconDotsVertical size={14} /></IconButton>\n  <IconButton size=\"md\" aria-label=\"Menu\"><IconDotsVertical size={16} /></IconButton>\n  <IconButton size=\"lg\" aria-label=\"Menu\"><IconDotsVertical size={18} /></IconButton>\n</Group>"
+      },
+      {
+        "name": "Icon button states",
+        "code": "<Group gap=\"md\">\n  <IconButton aria-label=\"Active\"><IconDotsVertical size={16} /></IconButton>\n  <IconButton disabled aria-label=\"Disabled\"><IconDotsVertical size={16} /></IconButton>\n</Group>"
+      },
+      {
+        "name": "Compact icon buttons",
+        "code": "<Group gap=\"md\">\n  <IconButton size=\"sm\" compact aria-label=\"Menu\"><IconDotsVertical size={14} /></IconButton>\n  <IconButton size=\"md\" compact aria-label=\"Menu\"><IconDotsVertical size={16} /></IconButton>\n  <IconButton size=\"lg\" compact aria-label=\"Menu\"><IconDotsVertical size={18} /></IconButton>\n</Group>"
+      }
+    ],
+    "wcag": "Primary icon button background meets \u22653:1 contrast vs surface. Icon color auto-adjusts for \u22654.5:1 contrast. All icon buttons must include aria-label for screen reader accessibility."
+  },
   "Badge": {
     "description": "Badge component for labels, tags, and status indicators. Brand color variant uses theme brand color.",
     "import": "import { Badge } from './primitives';",
