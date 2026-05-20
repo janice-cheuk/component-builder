@@ -18,6 +18,7 @@ export const ComponentBuilder: React.FC = () => {
   const [generatedCode, setGeneratedCode] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [introComplete, setIntroComplete] = useState(false);
+  const [activeTab, setActiveTab] = useState<'visual' | 'code'>('visual');
   const lottieRef = useRef<any>(null);
 
   // Apply styles to root
@@ -88,37 +89,43 @@ export const ComponentBuilder: React.FC = () => {
       backgroundColor: '#EBF0F5',
       fontFamily: 'Inter, system-ui, sans-serif',
       display: 'flex',
-      gap: 24,
+      flexDirection: 'column',
+      padding: '40px 63px 63px 63px',
     }}>
-      {/* Left Panel - Configuration */}
+      {/* Hero Text - Full Width */}
       <div style={{
-        flex: '0 0 680px',
-        padding: '40px 0 63px 63px',
+        fontSize: 24,
+        fontWeight: 600,
+        color: '#25252A',
+        marginBottom: 24,
+        lineHeight: '37.2px',
       }}>
-        {/* Page Title */}
-        <div style={{
-          fontSize: 24,
-          fontWeight: 600,
-          color: '#25252A',
-          marginBottom: 24,
-          lineHeight: '37.2px',
-        }}>
-          Create a component for your chat widget
-        </div>
+        Create a component for your chat widget
+      </div>
 
-        {/* Prompt Input Box */}
+      {/* Two Column Layout */}
+      <div style={{
+        display: 'flex',
+        gap: 24,
+        flex: 1,
+      }}>
+        {/* Left Column - Configuration */}
         <div style={{
-          backgroundColor: '#FFFFFF',
-          border: '1.5px solid #DEE5EB',
-          borderRadius: 16,
-          padding: '13.5px 13.5px 13.5px 25.5px',
-          marginBottom: 24,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 8,
-          width: 680,
-          transition: 'border-color 0.2s ease',
-        }}
+          flex: '0 0 580px',
+        }}>
+
+          {/* Prompt Input Box */}
+          <div style={{
+            backgroundColor: '#FFFFFF',
+            border: '1.5px solid #DEE5EB',
+            borderRadius: 16,
+            padding: '13.5px 13.5px 13.5px 25.5px',
+            marginBottom: 24,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 8,
+            transition: 'border-color 0.2s ease',
+          }}
         onFocus={(e) => e.currentTarget.style.borderColor = '#205AE3'}
         onBlur={(e) => e.currentTarget.style.borderColor = '#DEE5EB'}
         >
@@ -204,17 +211,16 @@ export const ComponentBuilder: React.FC = () => {
           </div>
         </div>
 
-        {/* Configuration Card */}
-        <div style={{
-          backgroundColor: '#FFFFFF',
-          border: '2px solid #DEE5EB',
-          borderRadius: 16,
-          padding: 32,
-          width: 680,
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 24,
-        }}>
+          {/* Configuration Card */}
+          <div style={{
+            backgroundColor: '#FFFFFF',
+            border: '2px solid #DEE5EB',
+            borderRadius: 16,
+            padding: 32,
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 24,
+          }}>
           {/* Theme Section */}
           <div style={{ display: 'flex', flexDirection: 'column', gap: 8, padding: '0 8px' }}>
             <div style={{ fontSize: 16, fontWeight: 600, color: '#25252A', lineHeight: 1.55 }}>
@@ -530,28 +536,75 @@ export const ComponentBuilder: React.FC = () => {
                 </div>
               </div>
             </div>
+            </div>
           </div>
         </div>
-      </div>
 
-      {/* Right Panel - Preview */}
-      <div style={{
-        flex: 1,
-        padding: '40px 63px 63px 0',
-        display: 'flex',
-        flexDirection: 'column',
-      }}>
+        {/* Right Column - Preview */}
+        <div style={{
+          flex: 1,
+          display: 'flex',
+          flexDirection: 'column',
+        }}>
         <div style={{
           flex: 1,
           backgroundColor: '#FFFFFF',
           border: '2px solid #DEE5EB',
           borderRadius: 16,
-          padding: 32,
           display: 'flex',
-          alignItems: 'center',
-          justifyContent: 'center',
+          flexDirection: 'column',
           overflow: 'auto',
         }}>
+          {/* Tabs - only show when code is generated */}
+          {generatedCode && !error && (
+            <div style={{
+              display: 'flex',
+              borderBottom: '1px solid #DEE5EB',
+              padding: '0 16px',
+            }}>
+              <button
+                onClick={() => setActiveTab('visual')}
+                style={{
+                  padding: '12px 16px',
+                  fontSize: 14,
+                  fontWeight: 550,
+                  color: activeTab === 'visual' ? '#205AE3' : '#5D666F',
+                  backgroundColor: 'transparent',
+                  border: 'none',
+                  borderBottom: activeTab === 'visual' ? '2px solid #205AE3' : '2px solid transparent',
+                  cursor: 'pointer',
+                  transition: 'color 0.2s ease, border-color 0.2s ease',
+                }}
+              >
+                Visual
+              </button>
+              <button
+                onClick={() => setActiveTab('code')}
+                style={{
+                  padding: '12px 16px',
+                  fontSize: 14,
+                  fontWeight: 550,
+                  color: activeTab === 'code' ? '#205AE3' : '#5D666F',
+                  backgroundColor: 'transparent',
+                  border: 'none',
+                  borderBottom: activeTab === 'code' ? '2px solid #205AE3' : '2px solid transparent',
+                  cursor: 'pointer',
+                  transition: 'color 0.2s ease, border-color 0.2s ease',
+                }}
+              >
+                Code
+              </button>
+            </div>
+          )}
+
+          {/* Content area */}
+          <div style={{
+            flex: 1,
+            padding: 32,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+          }}>
           {error ? (
             <div style={{
               textAlign: 'center',
@@ -564,6 +617,23 @@ export const ComponentBuilder: React.FC = () => {
                 {error}
               </div>
             </div>
+          ) : generatedCode && activeTab === 'code' ? (
+            <pre style={{
+              fontFamily: 'Monaco, Consolas, "Courier New", monospace',
+              fontSize: 13,
+              lineHeight: 1.5,
+              color: '#25252A',
+              backgroundColor: '#F8F9FA',
+              border: '1px solid #DEE5EB',
+              borderRadius: 8,
+              padding: 16,
+              margin: 0,
+              overflow: 'auto',
+              width: '100%',
+              maxHeight: '100%',
+            }}>
+              {generatedCode}
+            </pre>
           ) : generatedCode ? (
             <div style={{ width: '100%' }}>
               <WidgetThemeProvider config={config}>
@@ -672,6 +742,8 @@ export const ComponentBuilder: React.FC = () => {
               </div>
             </div>
           )}
+          </div>
+        </div>
         </div>
       </div>
     </div>
