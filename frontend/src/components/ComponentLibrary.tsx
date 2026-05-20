@@ -1,15 +1,15 @@
 import React, { useState } from 'react';
-import { IconChevronLeft, IconPlus, IconChevronDown } from '@tabler/icons-react';
+import { IconChevronLeft, IconPlus, IconChevronDown, IconDotsVertical } from '@tabler/icons-react';
 import { WidgetThemeProvider } from '../theme/ThemeProvider';
 import type { WidgetConfig } from '../types';
 import * as Primitives from '../primitives';
 import primitiveLibrary from '../primitives/library.json';
 import * as Babel from '@babel/standalone';
 
-const { Card, Stack, Group, Text, Button, IconButton, Badge, SelectableListItem, Grid, Carousel, Stepper, DatePicker } = Primitives;
+const { Card, Stack, Group, Text, Button, IconButton, Badge, Input, MultiSelectInput, Checkbox, RadioButton, Slider, SelectableListItem, Grid, Carousel, Stepper, DatePicker } = Primitives;
 
 const COMPONENT_CATEGORIES = {
-  'Controls': ['Button', 'IconButton', 'Badge', 'SelectableListItem', 'DatePicker'],
+  'Controls': ['Button', 'IconButton', 'Badge', 'Input', 'MultiSelectInput', 'Checkbox', 'RadioButton', 'Slider', 'SelectableListItem', 'DatePicker'],
   'Layout': ['Card', 'Stack', 'Group', 'Grid'],
   'Typography': ['Text'],
   'Content': ['Carousel', 'Stepper'],
@@ -191,40 +191,9 @@ export const ComponentLibrary: React.FC<ComponentLibraryProps> = ({ config }) =>
                 </WidgetThemeProvider>
               </div>
 
-              {/* Dark Theme */}
-              <div style={{
-                width: 291,
-                backgroundColor: '#17171E',
-                border: '1px solid #3D3D47',
-                borderRadius: 8,
-                padding: '105px 40px',
-                minHeight: 353,
-                display: 'flex',
-                flexDirection: 'column',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: 16,
-                position: 'relative',
-              }}>
-                <div style={{
-                  position: 'absolute',
-                  top: 9,
-                  left: 15,
-                  fontSize: 12,
-                  color: '#5D666F',
-                  fontFamily: 'monospace',
-                  lineHeight: 1.55,
-                }}>
-                  theme = dark
-                </div>
-                <WidgetThemeProvider config={config}>
-                  {component.examples[0] && <ComponentExample code={component.examples[0].code} />}
-                </WidgetThemeProvider>
-              </div>
-
               {/* Light/Contrast Theme */}
               <div style={{
-                width: 291,
+                flex: 1,
                 backgroundColor: '#F8F9FA',
                 border: '1px solid #5D666F',
                 borderRadius: 8,
@@ -353,7 +322,13 @@ const ComponentExample: React.FC<{ code: string }> = ({ code }) => {
       'Group',
       'Text',
       'Button',
+      'IconButton',
       'Badge',
+      'Input',
+      'MultiSelectInput',
+      'Checkbox',
+      'RadioButton',
+      'Slider',
       'SelectableListItem',
       'Grid',
       'Carousel',
@@ -361,6 +336,7 @@ const ComponentExample: React.FC<{ code: string }> = ({ code }) => {
       'DatePicker',
       'IconPlus',
       'IconChevronDown',
+      'IconDotsVertical',
       executableCode
     );
 
@@ -371,14 +347,21 @@ const ComponentExample: React.FC<{ code: string }> = ({ code }) => {
       Group,
       Text,
       Button,
+      IconButton,
       Badge,
+      Input,
+      MultiSelectInput,
+      Checkbox,
+      RadioButton,
+      Slider,
       SelectableListItem,
       Grid,
       Carousel,
       Stepper,
       DatePicker,
       IconPlus,
-      IconChevronDown
+      IconChevronDown,
+      IconDotsVertical
     );
 
     return <>{element}</>;

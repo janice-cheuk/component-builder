@@ -1,6 +1,9 @@
-import React, { useState } from 'react';
+import React, { useState, useRef } from 'react';
 import { IconPlus, IconChevronDown, IconSparkles } from '@tabler/icons-react';
 import type { WidgetConfig } from '../types';
+import { WidgetThemeProvider } from '../theme/ThemeProvider';
+import * as Primitives from '../primitives';
+import * as Babel from '@babel/standalone';
 
 export const ComponentBuilder: React.FC = () => {
   const [prompt, setPrompt] = useState('');
@@ -12,6 +15,10 @@ export const ComponentBuilder: React.FC = () => {
     fontSize: 'md',
   });
   const [isGenerating, setIsGenerating] = useState(false);
+  const [generatedCode, setGeneratedCode] = useState<string | null>(null);
+  const [error, setError] = useState<string | null>(null);
+  const [introComplete, setIntroComplete] = useState(false);
+  const lottieRef = useRef<any>(null);
 
   // Apply styles to root
   React.useEffect(() => {
@@ -44,8 +51,35 @@ export const ComponentBuilder: React.FC = () => {
   const handleBuildComponent = async () => {
     if (!prompt.trim()) return;
     setIsGenerating(true);
-    // TODO: Connect to backend API
-    setTimeout(() => setIsGenerating(false), 2000);
+    setError(null);
+    setIntroComplete(false);
+
+    try {
+      const response = await fetch('http://localhost:3003/api/generate-widget', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          prompt: prompt.trim(),
+          config,
+          model: 'claude', // Default to Claude
+        }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Failed to generate widget');
+      }
+
+      const data = await response.json();
+      setGeneratedCode(data.code);
+    } catch (err: any) {
+      console.error('Error generating widget:', err);
+      setError(err.message || 'Failed to generate widget. Make sure the backend server is running.');
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   return (
@@ -53,8 +87,14 @@ export const ComponentBuilder: React.FC = () => {
       minHeight: 'calc(100vh - 70px)',
       backgroundColor: '#EBF0F5',
       fontFamily: 'Inter, system-ui, sans-serif',
-      padding: '40px 63px 63px 63px',
+      display: 'flex',
+      gap: 24,
     }}>
+      {/* Left Panel - Configuration */}
+      <div style={{
+        flex: '0 0 680px',
+        padding: '40px 0 63px 63px',
+      }}>
         {/* Page Title */}
         <div style={{
           fontSize: 24,
@@ -70,14 +110,18 @@ export const ComponentBuilder: React.FC = () => {
         <div style={{
           backgroundColor: '#FFFFFF',
           border: '1.5px solid #DEE5EB',
-          borderRadius: 24,
+          borderRadius: 16,
           padding: '13.5px 13.5px 13.5px 25.5px',
           marginBottom: 24,
           display: 'flex',
           flexDirection: 'column',
           gap: 8,
-          width: 615,
-        }}>
+          width: 680,
+          transition: 'border-color 0.2s ease',
+        }}
+        onFocus={(e) => e.currentTarget.style.borderColor = '#205AE3'}
+        onBlur={(e) => e.currentTarget.style.borderColor = '#DEE5EB'}
+        >
           <textarea
             value={prompt}
             onChange={(e) => setPrompt(e.target.value)}
@@ -88,14 +132,12 @@ export const ComponentBuilder: React.FC = () => {
               outline: 'none',
               resize: 'none',
               fontSize: 14,
-              color: '#25252A',
+              color: prompt ? '#25252A' : '#A1B0B7',
               fontFamily: 'Inter, system-ui, sans-serif',
               backgroundColor: 'transparent',
               minHeight: 36,
               lineHeight: '21.7px',
             }}
-            onFocus={(e) => e.target.style.color = '#25252A'}
-            onBlur={(e) => !e.target.value && (e.target.style.color = '#A1B0B7')}
           />
 
           <div style={{
@@ -121,9 +163,9 @@ export const ComponentBuilder: React.FC = () => {
               onClick={handleBuildComponent}
               disabled={!prompt.trim() || isGenerating}
               style={{
-                backgroundColor: '#FFFFFF',
-                color: '#205AE3',
-                border: '1px solid #205AE3',
+                backgroundColor: !prompt.trim() || isGenerating ? '#E8EAED' : '#205AE3',
+                color: !prompt.trim() || isGenerating ? '#9CA3AF' : '#FFFFFF',
+                border: !prompt.trim() || isGenerating ? '1px solid rgba(0, 0, 0, 0.08)' : 'none',
                 borderRadius: 16,
                 padding: '4px 16px',
                 fontSize: 14,
@@ -132,11 +174,32 @@ export const ComponentBuilder: React.FC = () => {
                 display: 'flex',
                 alignItems: 'center',
                 gap: 8,
-                opacity: prompt.trim() && !isGenerating ? 1 : 0.6,
+                opacity: !prompt.trim() || isGenerating ? 0.6 : 1,
+                transition: 'background-color 0.2s ease',
+              }}
+              onMouseEnter={(e) => {
+                if (prompt.trim() && !isGenerating) {
+                  e.currentTarget.style.backgroundColor = '#1a4ab8';
+                }
+              }}
+              onMouseLeave={(e) => {
+                if (prompt.trim() && !isGenerating) {
+                  e.currentTarget.style.backgroundColor = '#205AE3';
+                }
+              }}
+              onMouseDown={(e) => {
+                if (prompt.trim() && !isGenerating) {
+                  e.currentTarget.style.backgroundColor = '#15397d';
+                }
+              }}
+              onMouseUp={(e) => {
+                if (prompt.trim() && !isGenerating) {
+                  e.currentTarget.style.backgroundColor = '#1a4ab8';
+                }
               }}
             >
               <IconSparkles size={16} />
-              {isGenerating ? 'Building...' : 'Build Widget'}
+              {isGenerating ? 'Building...' : 'Build Component'}
             </button>
           </div>
         </div>
@@ -145,9 +208,9 @@ export const ComponentBuilder: React.FC = () => {
         <div style={{
           backgroundColor: '#FFFFFF',
           border: '2px solid #DEE5EB',
-          borderRadius: 12,
+          borderRadius: 16,
           padding: 32,
-          width: 615,
+          width: 680,
           display: 'flex',
           flexDirection: 'column',
           gap: 24,
@@ -166,7 +229,7 @@ export const ComponentBuilder: React.FC = () => {
               <div
                 onClick={() => setConfig({ ...config, theme: 'vibrant' })}
                 style={{
-                  width: 159.333,
+                  flex: 1,
                   padding: '12px 16px',
                   border: config.theme === 'vibrant' ? '2px solid #205AE3' : '1px solid #DEE5EB',
                   borderRadius: 8,
@@ -178,7 +241,7 @@ export const ComponentBuilder: React.FC = () => {
                 }}
               >
                 <div style={{
-                  width: 127,
+                  width: '100%',
                   height: 72,
                   borderRadius: 4,
                   backgroundColor: '#F0F0F0',
@@ -210,7 +273,7 @@ export const ComponentBuilder: React.FC = () => {
               <div
                 onClick={() => setConfig({ ...config, theme: 'minimalist' })}
                 style={{
-                  width: 159.333,
+                  flex: 1,
                   padding: '12px 16px',
                   border: config.theme === 'minimalist' ? '2px solid #205AE3' : '1px solid #DEE5EB',
                   borderRadius: 8,
@@ -222,7 +285,7 @@ export const ComponentBuilder: React.FC = () => {
                 }}
               >
                 <div style={{
-                  width: 127,
+                  width: '100%',
                   height: 72,
                   borderRadius: 4,
                   backgroundColor: '#F8F9FA',
@@ -254,7 +317,7 @@ export const ComponentBuilder: React.FC = () => {
               <div
                 onClick={() => setConfig({ ...config, theme: 'glass' })}
                 style={{
-                  width: 159.333,
+                  flex: 1,
                   padding: '12px 16px',
                   border: config.theme === 'glass' ? '2px solid #205AE3' : '1px solid #DEE5EB',
                   borderRadius: 8,
@@ -266,7 +329,7 @@ export const ComponentBuilder: React.FC = () => {
                 }}
               >
                 <div style={{
-                  width: 127,
+                  width: '100%',
                   height: 72,
                   borderRadius: 4,
                   backgroundColor: 'rgba(245,242,239,0.8)',
@@ -469,6 +532,210 @@ export const ComponentBuilder: React.FC = () => {
             </div>
           </div>
         </div>
+      </div>
+
+      {/* Right Panel - Preview */}
+      <div style={{
+        flex: 1,
+        padding: '40px 63px 63px 0',
+        display: 'flex',
+        flexDirection: 'column',
+      }}>
+        <div style={{
+          flex: 1,
+          backgroundColor: '#FFFFFF',
+          border: '2px solid #DEE5EB',
+          borderRadius: 16,
+          padding: 32,
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          overflow: 'auto',
+        }}>
+          {error ? (
+            <div style={{
+              textAlign: 'center',
+              color: '#f03e3e',
+            }}>
+              <div style={{ fontSize: 16, fontWeight: 550, marginBottom: 8 }}>
+                Error
+              </div>
+              <div style={{ fontSize: 14 }}>
+                {error}
+              </div>
+            </div>
+          ) : generatedCode ? (
+            <div style={{ width: '100%' }}>
+              <WidgetThemeProvider config={config}>
+                {renderGeneratedComponent(generatedCode)}
+              </WidgetThemeProvider>
+            </div>
+          ) : isGenerating ? (
+            <div style={{
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 44,
+              maxWidth: 492,
+            }}>
+              {/* Text */}
+              <div style={{
+                display: 'flex',
+                flexDirection: 'column',
+                alignItems: 'center',
+                gap: 16,
+                width: '100%',
+              }}>
+                <div style={{
+                  fontSize: 24,
+                  fontWeight: 600,
+                  color: '#5D666F',
+                  fontFamily: 'Inter, system-ui, sans-serif',
+                  textAlign: 'center',
+                }}>
+                  Generating component
+                </div>
+                <div style={{
+                  fontSize: 18,
+                  fontWeight: 500,
+                  color: '#A1B0B7',
+                  fontFamily: 'Inter, system-ui, sans-serif',
+                  textAlign: 'center',
+                }}>
+                  This may take a few minutes...
+                </div>
+              </div>
+
+              {/* Animated Progress Bar */}
+              <div style={{
+                width: '100%',
+                height: 4,
+                backgroundColor: '#EBF0F5',
+                borderRadius: 123,
+                overflow: 'hidden',
+                position: 'relative',
+              }}>
+                <div style={{
+                  position: 'absolute',
+                  width: 126,
+                  height: 4,
+                  left: 0,
+                  top: 0,
+                  animation: 'slideProgress 2s infinite linear',
+                }}>
+                  <div style={{
+                    position: 'absolute',
+                    width: '100%',
+                    height: '100%',
+                    background: 'radial-gradient(ellipse at center, rgba(129,166,218,1) 0%, rgba(136,117,182,1) 21.635%, rgba(173,134,165,1) 35.337%, rgba(210,151,148,1) 49.038%, rgba(237,196,165,1) 66.346%, rgba(245,224,192,1) 82.212%, rgba(187,195,205,1) 91.106%, rgba(129,166,218,1) 100%)',
+                  }} />
+                </div>
+              </div>
+              <style>
+                {`
+                  @keyframes slideProgress {
+                    0% {
+                      transform: translateX(-126px);
+                    }
+                    100% {
+                      transform: translateX(519px);
+                    }
+                  }
+                `}
+              </style>
+            </div>
+          ) : (
+            <div style={{
+              textAlign: 'center',
+              display: 'flex',
+              flexDirection: 'column',
+              alignItems: 'center',
+              gap: 16,
+            }}>
+              {/* Empty State Illustration */}
+              <svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+                {/* Background card */}
+                <rect x="15" y="25" width="90" height="70" rx="8" fill="#F8F9FA" stroke="#DEE5EB" strokeWidth="2"/>
+                {/* Middle card */}
+                <rect x="10" y="20" width="90" height="70" rx="8" fill="#FFFFFF" stroke="#DEE5EB" strokeWidth="2"/>
+                {/* Front card */}
+                <rect x="15" y="15" width="90" height="70" rx="8" fill="#FFFFFF" stroke="#DEE5EB" strokeWidth="2"/>
+                {/* Plus icon */}
+                <circle cx="60" cy="50" r="20" fill="#EBF0F5"/>
+                <path d="M60 40V60M50 50H70" stroke="#A1B0B7" strokeWidth="2" strokeLinecap="round"/>
+              </svg>
+              <div style={{
+                fontSize: 14,
+                color: '#A1B0B7',
+              }}>
+                Your generated component will be displayed here
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
     </div>
   );
+
+  function renderGeneratedComponent(code: string) {
+    try {
+      // Remove imports and export default
+      const cleanCode = code
+        .replace(/import\s+{[^}]*}\s+from\s+['"][^'"]+['"];?\n?/g, '')
+        .replace(/import\s+[^'"]+\s+from\s+['"][^'"]+['"];?\n?/g, '')
+        .replace(/export\s+default\s+/, '')
+        .replace(/interface\s+\w+\s*{[^}]*}/g, '') // Remove interface definitions
+        .trim();
+
+      // Transform JSX and TypeScript to JS using Babel
+      const transformedResult = Babel.transform(cleanCode, {
+        presets: [
+          ['typescript', { isTSX: true, allExtensions: true }],
+          ['react', { runtime: 'classic' }]
+        ],
+        filename: 'generated.tsx',
+      });
+
+      const transformedCode = transformedResult.code || '';
+      const cleanTransformed = transformedCode
+        .replace(/["']use strict["'];?\s*/g, '')
+        .trim()
+        .replace(/;$/, '');
+
+      const executableCode = `return (${cleanTransformed});`;
+
+      // Create a function that has access to all primitives and React hooks
+      const componentFunction = new Function(
+        'React',
+        'useState',
+        'useEffect',
+        'useRef',
+        'useCallback',
+        'useMemo',
+        ...Object.keys(Primitives),
+        executableCode
+      );
+
+      // Execute it with primitives and React hooks
+      const Component = componentFunction(
+        React,
+        React.useState,
+        React.useEffect,
+        React.useRef,
+        React.useCallback,
+        React.useMemo,
+        ...Object.values(Primitives)
+      );
+
+      return <Component />;
+    } catch (err) {
+      console.error('Error rendering component:', err);
+      return (
+        <div style={{ color: '#f03e3e', padding: 20 }}>
+          <div style={{ fontWeight: 600, marginBottom: 8 }}>Failed to render component</div>
+          <div style={{ fontSize: 14, fontFamily: 'monospace', whiteSpace: 'pre-wrap' }}>{String(err)}</div>
+        </div>
+      );
+    }
+  }
 };

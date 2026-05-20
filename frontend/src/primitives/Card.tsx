@@ -1,98 +1,123 @@
-import React from 'react';
-import { Box } from '@mantine/core';
+import React, { useState } from 'react';
+import { Card as MantineCard } from '@mantine/core';
+import type { CardProps as MantineCardProps } from '@mantine/core';
 import { useWidgetTheme } from '../theme/ThemeProvider';
 
-export interface CardProps {
+export interface CardProps extends Omit<MantineCardProps, 'padding'> {
   children: React.ReactNode;
   selectable?: boolean;
   selected?: boolean;
   onClick?: () => void;
-  padding?: 'sm' | 'md' | 'lg';
-  shadow?: 'none' | 'sm' | 'md' | 'lg';
+  padding?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  shadow?: 'xs' | 'sm' | 'md' | 'lg' | 'xl';
+  withBorder?: boolean;
+  component?: any;
   style?: React.CSSProperties;
 }
 
-const PADDING_VALUES = {
-  sm: '12px',
-  md: '16px',
-  lg: '24px',
+export interface CardSectionProps {
+  children: React.ReactNode;
+  withBorder?: boolean;
+  inheritPadding?: boolean;
+  component?: any;
+  py?: string | number;
+  px?: string | number;
+  mt?: string | number;
+  mb?: string | number;
+  style?: React.CSSProperties;
+}
+
+const CardSection: React.FC<CardSectionProps> = ({
+  children,
+  withBorder,
+  inheritPadding,
+  component,
+  py,
+  px,
+  mt,
+  mb,
+  style,
+}) => {
+  return (
+    <MantineCard.Section
+      withBorder={withBorder}
+      inheritPadding={inheritPadding}
+      component={component}
+      py={py}
+      px={px}
+      mt={mt}
+      mb={mb}
+      style={style}
+    >
+      {children}
+    </MantineCard.Section>
+  );
 };
 
-export const Card: React.FC<CardProps> = ({
+const PADDING_MAP = {
+  xs: 'xs',
+  sm: 'sm',
+  md: 'md',
+  lg: 'lg',
+  xl: 'xl',
+} as const;
+
+const CardComponent: React.FC<CardProps> & { Section: typeof CardSection } = ({
   children,
   selectable = false,
   selected = false,
   onClick,
   padding = 'md',
-  shadow,
+  shadow = 'sm',
+  withBorder = false,
+  component,
   style,
+  ...rest
 }) => {
   const theme = useWidgetTheme();
-
-  // Determine shadow based on theme if not explicitly provided
-  const cardShadow = shadow
-    ? shadow === 'none'
-      ? 'none'
-      : theme.themeStyle.cardShadow
-    : theme.themeStyle.cardShadow;
-
-  const baseStyles: React.CSSProperties = {
-    padding: PADDING_VALUES[padding],
-    borderRadius: `${theme.roundness.card}px`,
-    backgroundColor: '#FFFFFF',
-    boxShadow: cardShadow,
-    border: '1px solid rgba(0, 0, 0, 0.08)',
-    transition: 'all 0.2s ease',
-    cursor: selectable ? 'pointer' : 'default',
-    ...('backdropFilter' in theme.themeStyle ? { backdropFilter: theme.themeStyle.backdropFilter } : {}),
-  };
-
-  const hoverStyles: React.CSSProperties = selectable
-    ? {
-        borderColor: 'rgba(0, 0, 0, 0.12)',
-        transform: 'translateY(-2px)',
-        boxShadow: '0 6px 16px rgba(0, 0, 0, 0.12)',
-      }
-    : {};
+  const [isHovered, setIsHovered] = useState(false);
 
   const selectedStyles: React.CSSProperties = selected
     ? {
         border: `2px solid ${theme.interactiveColor}`,
         backgroundColor: theme.themeStyle.selectedBgTint
-          ? `${theme.interactiveColor}08` // 5% opacity
-          : '#FFFFFF',
+          ? `${theme.interactiveColor}08`
+          : undefined,
       }
     : {};
 
+  const hoverStyles: React.CSSProperties =
+    selectable && isHovered && !selected
+      ? {
+          transform: 'translateY(-2px)',
+          boxShadow: '0 6px 16px rgba(0, 0, 0, 0.12)',
+        }
+      : {};
+
   return (
-    <Box
-      component={selectable ? 'button' : 'div'}
+    <MantineCard
+      padding={PADDING_MAP[padding]}
+      shadow={shadow}
+      radius={theme.roundness.card}
+      withBorder={withBorder || selected}
+      component={component}
       onClick={onClick}
+      onMouseEnter={() => selectable && setIsHovered(true)}
+      onMouseLeave={() => selectable && setIsHovered(false)}
       style={{
-        ...baseStyles,
+        cursor: selectable ? 'pointer' : 'default',
+        transition: 'all 0.2s ease',
         ...selectedStyles,
-        ...style,
-        all: selectable ? 'unset' : undefined,
-        ...baseStyles,
-        ...selectedStyles,
+        ...hoverStyles,
         ...style,
       }}
-      onMouseEnter={(e: React.MouseEvent<HTMLDivElement>) => {
-        if (selectable && !selected) {
-          Object.assign(e.currentTarget.style, hoverStyles);
-        }
-      }}
-      onMouseLeave={(e: React.MouseEvent<HTMLDivElement>) => {
-        if (selectable && !selected) {
-          Object.assign(e.currentTarget.style, {
-            borderColor: 'rgba(0, 0, 0, 0.08)',
-            transform: 'translateY(0)',
-            boxShadow: cardShadow,
-          });
-        }
-      }}
+      {...rest}
     >
       {children}
-    </Box>
+    </MantineCard>
   );
 };
+
+CardComponent.Section = CardSection;
+
+export const Card = CardComponent;

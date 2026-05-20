@@ -92,8 +92,14 @@ export default function FlightSelector() {
 Generate clean, production-ready widget code based on the user's request.`;
 
 async function generateWithClaude(prompt: string, config: WidgetConfig): Promise<string> {
+  const baseURL = process.env.ANTHROPIC_BASE_URL || 'https://api.anthropic.com';
+
+  console.log('Using Anthropic base URL:', baseURL);
+  console.log('Using API key:', process.env.ANTHROPIC_API_KEY?.substring(0, 20) + '...');
+
   const anthropic = new Anthropic({
     apiKey: process.env.ANTHROPIC_API_KEY,
+    baseURL: baseURL,
   });
 
   const systemPrompt = SYSTEM_PROMPT
@@ -103,8 +109,10 @@ async function generateWithClaude(prompt: string, config: WidgetConfig): Promise
     .replace('{{FONT_FAMILY}}', config.fontFamily)
     .replace('{{FONT_SIZE}}', config.fontSize);
 
+  console.log('Requesting model: claude-opus-4-7');
+
   const message = await anthropic.messages.create({
-    model: 'claude-sonnet-4-20250514',
+    model: 'claude-opus-4-7',
     max_tokens: 4096,
     system: systemPrompt,
     messages: [
@@ -124,8 +132,19 @@ async function generateWithClaude(prompt: string, config: WidgetConfig): Promise
 }
 
 async function generateWithCodex(prompt: string, config: WidgetConfig): Promise<string> {
+  // OpenAI uses /proxy/openai/v1 path on Cresta dev proxy
+  const baseURL = process.env.OPENAI_BASE_URL ||
+    (process.env.ANTHROPIC_BASE_URL ?
+      process.env.ANTHROPIC_BASE_URL.replace('/proxy', '/proxy/openai/v1') :
+      'https://api.openai.com/v1');
+  const apiKey = process.env.OPENAI_API_KEY || process.env.ANTHROPIC_API_KEY;
+
+  console.log('Using OpenAI base URL:', baseURL);
+  console.log('Using API key:', apiKey?.substring(0, 20) + '...');
+
   const openai = new OpenAI({
-    apiKey: process.env.OPENAI_API_KEY,
+    apiKey: apiKey,
+    baseURL: baseURL,
   });
 
   const systemPrompt = SYSTEM_PROMPT
@@ -135,8 +154,10 @@ async function generateWithCodex(prompt: string, config: WidgetConfig): Promise<
     .replace('{{FONT_FAMILY}}', config.fontFamily)
     .replace('{{FONT_SIZE}}', config.fontSize);
 
+  console.log('Requesting model: gpt-5.3-codex');
+
   const response = await openai.chat.completions.create({
-    model: 'gpt-4-turbo',
+    model: 'gpt-5.3-codex',
     messages: [
       {
         role: 'system',
@@ -172,8 +193,8 @@ export async function generateWidget(
     }
     code = await generateWithClaude(prompt, config);
   } else {
-    if (!process.env.OPENAI_API_KEY) {
-      throw new Error('OPENAI_API_KEY not configured');
+    if (!process.env.OPENAI_API_KEY && !process.env.ANTHROPIC_API_KEY) {
+      throw new Error('OPENAI_API_KEY or ANTHROPIC_API_KEY not configured');
     }
     code = await generateWithCodex(prompt, config);
   }

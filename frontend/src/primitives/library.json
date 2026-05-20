@@ -1,6 +1,6 @@
 {
   "Card": {
-    "description": "Container component with optional selectable states and theme-aware styling. Automatically inherits roundness and applies shadow based on theme (Vibrant=stronger, Minimalist=subtle, Glass=none).",
+    "description": "Container component based on Mantine Card with optional selectable states and theme-aware styling. Supports Card.Section for dividing content into distinct areas. Automatically inherits roundness from theme.",
     "import": "import { Card } from './primitives';",
     "props": {
       "children": {
@@ -26,10 +26,27 @@
         "description": "Click handler when card is selectable"
       },
       "padding": {
-        "type": "'sm' | 'md' | 'lg'",
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
         "required": false,
         "default": "md",
-        "description": "Internal padding (sm=12px, md=16px, lg=24px)"
+        "description": "Internal padding (xs, sm, md, lg, xl)"
+      },
+      "shadow": {
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+        "required": false,
+        "default": "sm",
+        "description": "Card shadow size"
+      },
+      "withBorder": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Adds border around the card"
+      },
+      "component": {
+        "type": "any",
+        "required": false,
+        "description": "Polymorphic prop to change root element (e.g., 'a' for links)"
       }
     },
     "examples": [
@@ -38,14 +55,26 @@
         "code": "<Card padding=\"md\">\n  <Text variant=\"heading\">Card Title</Text>\n  <Text variant=\"body\">Card content here</Text>\n</Card>"
       },
       {
+        "name": "Card with sections",
+        "code": "<Card padding=\"lg\">\n  <Card.Section withBorder inheritPadding py=\"xs\">\n    <Text variant=\"heading\">Header Section</Text>\n  </Card.Section>\n  <Text variant=\"body\">Main content area with padding</Text>\n  <Card.Section>\n    <img src=\"https://placehold.co/400x200\" alt=\"Full width image\" style={{ width: '100%', display: 'block' }} />\n  </Card.Section>\n</Card>"
+      },
+      {
         "name": "Selectable option card",
-        "code": "<Card selectable selected onClick={() => console.log('selected')}>\n  <Stack gap=\"sm\">\n    <Text variant=\"heading\">Economy Class</Text>\n    <Text variant=\"body\">1 carry-on bag included</Text>\n    <Badge color=\"brand\">Popular</Badge>\n    <Text variant=\"heading\" size=\"lg\">$299</Text>\n  </Stack>\n</Card>"
+        "code": "<Card selectable selected onClick={() => console.log('selected')}>\n  <Stack gap=\"sm\">\n    <Text variant=\"heading\">Economy Class</Text>\n    <Text variant=\"body\">1 carry-on bag included</Text>\n    <Badge variant=\"light\">Popular</Badge>\n    <Text variant=\"heading\" size=\"lg\">$299</Text>\n  </Stack>\n</Card>"
+      },
+      {
+        "name": "Card as link",
+        "code": "<Card component=\"a\" href=\"#\" padding=\"md\" withBorder>\n  <Text variant=\"heading\">Clickable Card</Text>\n  <Text variant=\"body\">This entire card is a link</Text>\n</Card>"
+      },
+      {
+        "name": "Card with different shadows",
+        "code": "<Group gap=\"md\">\n  <Card shadow=\"xs\" padding=\"md\"><Text>Extra Small Shadow</Text></Card>\n  <Card shadow=\"sm\" padding=\"md\"><Text>Small Shadow</Text></Card>\n  <Card shadow=\"md\" padding=\"md\"><Text>Medium Shadow</Text></Card>\n  <Card shadow=\"lg\" padding=\"md\"><Text>Large Shadow</Text></Card>\n</Group>"
       }
     ],
     "wcag": "Selected border meets \u22653:1 contrast vs surface. Text inside card must meet \u22654.5:1 vs card background."
   },
   "Stack": {
-    "description": "Vertical layout container with consistent spacing between children.",
+    "description": "Vertical flex container based on Mantine Stack. Compose elements and components in a vertical layout with consistent spacing. For horizontal layouts, use Group component instead.",
     "import": "import { Stack } from './primitives';",
     "props": {
       "children": {
@@ -54,27 +83,40 @@
         "description": "Items to stack vertically"
       },
       "gap": {
-        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | string | number",
         "required": false,
         "default": "md",
-        "description": "Spacing between items (xs=4px, sm=8px, md=12px, lg=16px, xl=24px)"
+        "description": "Spacing between items (xs=4px, sm=8px, md=12px, lg=16px, xl=24px). Can also accept any valid CSS value or number (converted to rem)."
       },
       "align": {
-        "type": "'flex-start' | 'center' | 'flex-end' | 'stretch'",
+        "type": "'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline'",
         "required": false,
         "default": "stretch",
-        "description": "Horizontal alignment of items"
+        "description": "Controls align-items CSS property (horizontal alignment of items)"
+      },
+      "justify": {
+        "type": "'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'",
+        "required": false,
+        "description": "Controls justify-content CSS property (vertical alignment/distribution of items)"
       }
     },
     "examples": [
       {
         "name": "Basic stack",
         "code": "<Stack gap=\"md\">\n  <Text variant=\"heading\">Title</Text>\n  <Text variant=\"body\">Description</Text>\n  <Button variant=\"primary\">Action</Button>\n</Stack>"
+      },
+      {
+        "name": "Stack with different alignments",
+        "code": "<Stack gap=\"md\" align=\"center\">\n  <Text variant=\"heading\">Centered Content</Text>\n  <Button variant=\"primary\">Button</Button>\n</Stack>"
+      },
+      {
+        "name": "Stack with justify",
+        "code": "<Stack gap=\"md\" justify=\"space-between\" style={{ height: '200px' }}>\n  <Text variant=\"heading\">Top</Text>\n  <Text variant=\"body\">Middle</Text>\n  <Text variant=\"body\">Bottom</Text>\n</Stack>"
       }
     ]
   },
   "Group": {
-    "description": "Horizontal layout container with consistent spacing between children.",
+    "description": "Horizontal flex container based on Mantine Group. Compose elements and components in a horizontal layout with consistent spacing. For vertical layouts, use Stack component instead.",
     "import": "import { Group } from './primitives';",
     "props": {
       "children": {
@@ -83,28 +125,36 @@
         "description": "Items to arrange horizontally"
       },
       "gap": {
-        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl'",
+        "type": "'xs' | 'sm' | 'md' | 'lg' | 'xl' | string | number",
         "required": false,
         "default": "md",
-        "description": "Spacing between items (xs=4px, sm=8px, md=12px, lg=16px, xl=24px)"
+        "description": "Spacing between items (xs=4px, sm=8px, md=12px, lg=16px, xl=24px). Can also accept any valid CSS value or number (converted to rem)."
       },
       "justify": {
-        "type": "'flex-start' | 'center' | 'flex-end' | 'space-between'",
+        "type": "'flex-start' | 'center' | 'flex-end' | 'space-between' | 'space-around' | 'space-evenly'",
         "required": false,
         "default": "flex-start",
-        "description": "Horizontal distribution of items"
+        "description": "Controls justify-content CSS property (horizontal distribution/alignment of items)"
       },
       "align": {
-        "type": "'flex-start' | 'center' | 'flex-end'",
+        "type": "'flex-start' | 'center' | 'flex-end' | 'stretch' | 'baseline'",
         "required": false,
         "default": "center",
-        "description": "Vertical alignment of items"
+        "description": "Controls align-items CSS property (vertical alignment of items)"
       }
     },
     "examples": [
       {
         "name": "Basic group",
-        "code": "<Group gap=\"md\" justify=\"space-between\">\n  <Text variant=\"heading\">Item</Text>\n  <Badge>New</Badge>\n</Group>"
+        "code": "<Group gap=\"md\" justify=\"space-between\">\n  <Text variant=\"heading\">Item</Text>\n  <Badge variant=\"light\">New</Badge>\n</Group>"
+      },
+      {
+        "name": "Group with different justify values",
+        "code": "<Group gap=\"md\" justify=\"center\">\n  <Button variant=\"primary\">Cancel</Button>\n  <Button variant=\"secondary\">Save</Button>\n</Group>"
+      },
+      {
+        "name": "Group with space-between",
+        "code": "<Group gap=\"md\" justify=\"space-between\">\n  <Text variant=\"heading\">Left</Text>\n  <Text variant=\"body\">Right</Text>\n</Group>"
       }
     ]
   },
@@ -307,38 +357,533 @@
     ],
     "wcag": "Primary icon button background meets \u22653:1 contrast vs surface. Icon color auto-adjusts for \u22654.5:1 contrast. All icon buttons must include aria-label for screen reader accessibility."
   },
+  "Input": {
+    "description": "Text input component for user data entry. Supports single-line and multi-line modes with states, icons, labels, and error messaging. Automatically inherits roundness from theme.",
+    "import": "import { Input } from './primitives';",
+    "props": {
+      "value": {
+        "type": "string",
+        "required": false,
+        "description": "Input value"
+      },
+      "onChange": {
+        "type": "(value: string) => void",
+        "required": false,
+        "description": "Called when input value changes"
+      },
+      "placeholder": {
+        "type": "string",
+        "required": false,
+        "description": "Placeholder text shown when input is empty"
+      },
+      "label": {
+        "type": "string",
+        "required": false,
+        "description": "Input title displayed above the field (12px Bold)"
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Description text shown under the label (12px Regular)"
+      },
+      "subtext": {
+        "type": "string",
+        "required": false,
+        "description": "Help or error text shown below the input (12px, red when error state)"
+      },
+      "leftIcon": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Icon displayed on left side (16px, generally represents content type)"
+      },
+      "rightIcon": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Icon displayed on right side (16px, generally functional like dropdown)"
+      },
+      "size": {
+        "type": "'sm' | 'md'",
+        "required": false,
+        "default": "md",
+        "description": "Input size. Regular (md=36px height) should be used in most cases. Small (sm=30px height) is available when there is reduced space or the input is next to small buttons."
+      },
+      "state": {
+        "type": "'base' | 'focused' | 'error' | 'disabled'",
+        "required": false,
+        "description": "Manual state control. Four states available: base (default), focused (brand color border), error (pink border), and disabled (gray background)."
+      },
+      "multiline": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Enable multi-line text area mode. Multiline should only be used when the input is for text entry."
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Disables the input"
+      },
+      "error": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Shows error state with pink border"
+      }
+    },
+    "examples": [
+      {
+        "name": "Basic inputs",
+        "code": "<Stack gap=\"md\">\n  <Input placeholder=\"Enter text\" />\n  <Input value=\"Content text\" onChange={() => {}} />\n</Stack>"
+      },
+      {
+        "name": "Input with label and description",
+        "code": "<Input\n  label=\"Input title\"\n  description=\"Title description text for the input\"\n  placeholder=\"Enter text\"\n/>"
+      },
+      {
+        "name": "Input states",
+        "code": "<Stack gap=\"md\">\n  <Input value=\"Base state\" />\n  <Input value=\"Focused state\" state=\"focused\" />\n  <Input value=\"Error state\" error subtext=\"Something went wrong!\" />\n  <Input value=\"Disabled state\" disabled />\n</Stack>"
+      },
+      {
+        "name": "Input with icons",
+        "code": "<Input\n  placeholder=\"Search\"\n  leftIcon={<IconPlus size={16} />}\n  rightIcon={<IconChevronDown size={16} />}\n/>"
+      },
+      {
+        "name": "Input sizes",
+        "code": "<Stack gap=\"md\">\n  <Input size=\"md\" placeholder=\"Regular size\" />\n  <Input size=\"sm\" placeholder=\"Small size\" />\n</Stack>"
+      },
+      {
+        "name": "Multi-line input",
+        "code": "<Input\n  multiline\n  placeholder=\"Enter multiple lines of text\"\n  value=\"Multi line input setting turned on, allows the text to wrap in this container.\"\n/>"
+      }
+    ],
+    "wcag": "Input borders meet \u22653:1 contrast. Focused state uses brand color border. Error state uses high-contrast pink (#ffc9c9). Labels and text meet \u22654.5:1 contrast."
+  },
+  "MultiSelectInput": {
+    "description": "Multi-select input using dismissible tag chips. Allows users to select multiple items from a menu. Properties are largely the same as standard Input component.",
+    "import": "import { MultiSelectInput } from './primitives';",
+    "props": {
+      "selectedItems": {
+        "type": "string[]",
+        "required": false,
+        "description": "Array of selected item labels displayed as tags"
+      },
+      "onRemoveItem": {
+        "type": "(item: string) => void",
+        "required": false,
+        "description": "Called when a tag is clicked to remove an item"
+      },
+      "placeholder": {
+        "type": "string",
+        "required": false,
+        "description": "Placeholder text shown when no items are selected"
+      },
+      "label": {
+        "type": "string",
+        "required": false,
+        "description": "Input title displayed above the field (12px Bold)"
+      },
+      "description": {
+        "type": "string",
+        "required": false,
+        "description": "Description text shown under the label (12px Regular)"
+      },
+      "subtext": {
+        "type": "string",
+        "required": false,
+        "description": "Help or error text shown below the input (12px, red when error state)"
+      },
+      "rightIcon": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Icon displayed on right side (16px, typically chevron-down for dropdown)"
+      },
+      "size": {
+        "type": "'sm' | 'md'",
+        "required": false,
+        "default": "md",
+        "description": "Input size. Regular should be used in most cases. Small is available when space is limited."
+      },
+      "state": {
+        "type": "'base' | 'focused' | 'error' | 'disabled'",
+        "required": false,
+        "description": "Manual state control for the input container"
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Disables the input"
+      },
+      "error": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Shows error state with pink border"
+      },
+      "showCount": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Show +N more badge when maxVisibleItems is exceeded"
+      },
+      "maxVisibleItems": {
+        "type": "number",
+        "required": false,
+        "description": "Maximum number of tags to display before showing count badge"
+      },
+      "showMenu": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Controls visibility of dropdown menu below the input"
+      },
+      "menuItems": {
+        "type": "MenuItem[]",
+        "required": false,
+        "description": "Array of menu items to display in dropdown. MenuItem has { label: string, value: string, selected?: boolean }"
+      },
+      "onToggleMenu": {
+        "type": "() => void",
+        "required": false,
+        "description": "Called when input is clicked to toggle menu visibility"
+      },
+      "onSelectMenuItem": {
+        "type": "(item: MenuItem) => void",
+        "required": false,
+        "description": "Called when a menu item is clicked"
+      }
+    },
+    "examples": [
+      {
+        "name": "With dropdown menu",
+        "code": "(() => {\n  const [selected, setSelected] = React.useState(['Selected item 1', 'Selected item 2']);\n  const [menuOpen, setMenuOpen] = React.useState(false);\n  const allItems = [\n    { label: 'Selected item 1', value: '1' },\n    { label: 'Selected item 2', value: '2' },\n    { label: 'An item in menu', value: '3' },\n    { label: 'Another item', value: '4' },\n    { label: 'More items', value: '5' }\n  ];\n  return (\n    <MultiSelectInput\n      selectedItems={selected}\n      onRemoveItem={(item) => setSelected(selected.filter(i => i !== item))}\n      rightIcon={<svg width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" fill=\"none\"><path d=\"M4 6L8 10L12 6\" stroke=\"currentColor\" strokeWidth=\"1.5\" strokeLinecap=\"round\" strokeLinejoin=\"round\"/></svg>}\n      showMenu={menuOpen}\n      menuItems={allItems.map(item => ({\n        ...item,\n        selected: selected.includes(item.label)\n      }))}\n      onToggleMenu={() => setMenuOpen(!menuOpen)}\n      onSelectMenuItem={(item) => {\n        if (selected.includes(item.label)) {\n          setSelected(selected.filter(i => i !== item.label));\n        } else {\n          setSelected([...selected, item.label]);\n        }\n      }}\n    />\n  );\n})()"
+      },
+      {
+        "name": "Multi-select with tags",
+        "code": "<MultiSelectInput\n  selectedItems={['Selected item 1', 'Selected item 2']}\n  onRemoveItem={(item) => console.log('Remove:', item)}\n  rightIcon={<IconChevronDown size={16} />}\n/>"
+      },
+      {
+        "name": "With placeholder",
+        "code": "<MultiSelectInput\n  placeholder=\"Select items\"\n  rightIcon={<IconChevronDown size={16} />}\n/>"
+      },
+      {
+        "name": "With count badge",
+        "code": "<MultiSelectInput\n  selectedItems={['Item 1', 'Item 2', 'Item 3', 'Item 4', 'Item 5', 'Item 6']}\n  maxVisibleItems={2}\n  showCount\n  rightIcon={<IconChevronDown size={16} />}\n/>"
+      },
+      {
+        "name": "With label and error",
+        "code": "<MultiSelectInput\n  label=\"Input title\"\n  description=\"Title description text for the input\"\n  selectedItems={['Selected item']}\n  error\n  subtext=\"Something went wrong!\"\n/>"
+      },
+      {
+        "name": "Different sizes",
+        "code": "<Stack gap=\"md\">\n  <MultiSelectInput\n    size=\"sm\"\n    selectedItems={['Small size']}\n    rightIcon={<IconChevronDown size={16} />}\n  />\n  <MultiSelectInput\n    size=\"md\"\n    selectedItems={['Regular size']}\n    rightIcon={<IconChevronDown size={16} />}\n  />\n</Stack>"
+      }
+    ],
+    "wcag": "Uses Badge component with section variant which meets WCAG AA contrast. Input states match standard Input component accessibility requirements. Menu items have hover states with sufficient contrast."
+  },
+  "Menu": {
+    "description": "Dropdown menu component typically used with MultiSelectInput. Displays a list of selectable items with hover and selected states. Positioned absolutely below the triggering element.",
+    "import": "import { Menu } from './primitives';",
+    "props": {
+      "items": {
+        "type": "MenuItem[]",
+        "required": true,
+        "description": "Array of menu items. MenuItem interface: { label: string, value: string, selected?: boolean }"
+      },
+      "onSelectItem": {
+        "type": "(item: MenuItem) => void",
+        "required": false,
+        "description": "Called when a menu item is clicked"
+      }
+    },
+    "examples": [
+      {
+        "name": "Basic menu",
+        "code": "<Menu\n  items={[\n    { label: 'Selected item in menu', value: '1', selected: true },\n    { label: 'Hovered item in menu', value: '2' },\n    { label: 'An item in menu', value: '3' },\n    { label: 'Another item', value: '4' }\n  ]}\n  onSelectItem={(item) => console.log('Selected:', item)}\n/>"
+      }
+    ],
+    "wcag": "Menu items have distinct hover (#f8f9fa) and selected (#f1f5ff) states with ≥3:1 contrast. Text meets ≥4.5:1 contrast. Selected items show checkmark icon for clear visual indication."
+  },
+  "Checkbox": {
+    "description": "Checkboxes are used to allow the user to select multiple items. Supports checked, unchecked, indeterminate states with optional label. 18px fixed size with 4px border radius.",
+    "import": "import { Checkbox } from './primitives';",
+    "props": {
+      "checked": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Whether the checkbox is checked"
+      },
+      "indeterminate": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Shows indeterminate state (dash icon). Takes precedence over checked state for visual display."
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Disables the checkbox interaction and applies disabled styling"
+      },
+      "label": {
+        "type": "string",
+        "required": false,
+        "description": "Optional label text displayed next to the checkbox (12px, weight 550)"
+      },
+      "onChange": {
+        "type": "(checked: boolean) => void",
+        "required": false,
+        "description": "Callback fired when checkbox state changes. Receives the new checked state."
+      }
+    },
+    "examples": [
+      {
+        "name": "Basic checkbox",
+        "code": "<Stack gap=\"sm\">\n  <Checkbox label=\"Checkbox label\" />\n  <Checkbox label=\"Checkbox label\" checked />\n  <Checkbox label=\"Checkbox label\" indeterminate />\n</Stack>"
+      },
+      {
+        "name": "Disabled states",
+        "code": "<Stack gap=\"sm\">\n  <Checkbox label=\"Disabled unchecked\" disabled />\n  <Checkbox label=\"Disabled checked\" checked disabled />\n  <Checkbox label=\"Disabled indeterminate\" indeterminate disabled />\n</Stack>"
+      },
+      {
+        "name": "Interactive example",
+        "code": "(() => {\n  const [checked, setChecked] = React.useState(false);\n  return (\n    <Checkbox\n      label=\"I agree to the terms and conditions\"\n      checked={checked}\n      onChange={setChecked}\n    />\n  );\n})()"
+      },
+      {
+        "name": "Without label",
+        "code": "<Group gap=\"md\">\n  <Checkbox />\n  <Checkbox checked />\n  <Checkbox indeterminate />\n</Group>"
+      },
+      {
+        "name": "Indeterminate with state",
+        "code": "(() => {\n  const [selectedItems, setSelectedItems] = React.useState([true, false, false]);\n  const allChecked = selectedItems.every(Boolean);\n  const someChecked = selectedItems.some(Boolean);\n  const indeterminate = someChecked && !allChecked;\n  \n  return (\n    <Stack gap=\"sm\">\n      <Checkbox\n        label=\"Select all\"\n        checked={allChecked}\n        indeterminate={indeterminate}\n        onChange={(checked) => setSelectedItems([checked, checked, checked])}\n      />\n      <Stack gap=\"xs\" style={{ paddingLeft: '26px' }}>\n        <Checkbox\n          label=\"Item 1\"\n          checked={selectedItems[0]}\n          onChange={(checked) => setSelectedItems([checked, selectedItems[1], selectedItems[2]])}\n        />\n        <Checkbox\n          label=\"Item 2\"\n          checked={selectedItems[1]}\n          onChange={(checked) => setSelectedItems([selectedItems[0], checked, selectedItems[2]])}\n        />\n        <Checkbox\n          label=\"Item 3\"\n          checked={selectedItems[2]}\n          onChange={(checked) => setSelectedItems([selectedItems[0], selectedItems[1], checked])}\n        />\n      </Stack>\n    </Stack>\n  );\n})()"
+      }
+    ],
+    "wcag": "Checked state uses brand color (theme.interactiveColor) which must meet ≥3:1 contrast vs background. Label text (#25252a) meets ≥4.5:1 contrast vs white background. Disabled states use #a1b0b7 which meets minimum contrast requirements. Keyboard accessible with Space/Enter keys."
+  },
+  "RadioButton": {
+    "description": "Radio buttons are used to allow the user to select a single item from a group. Supports selected and unselected states with optional label. 18px fixed size, fully circular.",
+    "import": "import { RadioButton } from './primitives';",
+    "props": {
+      "selected": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Whether the radio button is selected"
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Disables the radio button interaction and applies disabled styling"
+      },
+      "label": {
+        "type": "string",
+        "required": false,
+        "description": "Optional label text displayed next to the radio button (12px, weight 550)"
+      },
+      "onChange": {
+        "type": "(selected: boolean) => void",
+        "required": false,
+        "description": "Callback fired when radio button state changes. Receives the new selected state."
+      },
+      "name": {
+        "type": "string",
+        "required": false,
+        "description": "Name attribute for the radio input (used to group radio buttons together)"
+      },
+      "value": {
+        "type": "string",
+        "required": false,
+        "description": "Value attribute for the radio input"
+      }
+    },
+    "examples": [
+      {
+        "name": "Basic radio buttons",
+        "code": "<Stack gap=\"sm\">\n  <RadioButton label=\"Radio button label\" />\n  <RadioButton label=\"Radio button label\" selected />\n</Stack>"
+      },
+      {
+        "name": "Radio group",
+        "code": "(() => {\n  const [selected, setSelected] = React.useState('option1');\n  return (\n    <Stack gap=\"sm\">\n      <RadioButton\n        label=\"Include managers\"\n        name=\"managers\"\n        value=\"option1\"\n        selected={selected === 'option1'}\n        onChange={() => setSelected('option1')}\n      />\n      <RadioButton\n        label=\"Do not include managers\"\n        name=\"managers\"\n        value=\"option2\"\n        selected={selected === 'option2'}\n        onChange={() => setSelected('option2')}\n      />\n    </Stack>\n  );\n})()"
+      },
+      {
+        "name": "Disabled states",
+        "code": "<Stack gap=\"sm\">\n  <RadioButton label=\"Disabled unselected\" disabled />\n  <RadioButton label=\"Disabled selected\" selected disabled />\n</Stack>"
+      },
+      {
+        "name": "Without label",
+        "code": "<Group gap=\"md\">\n  <RadioButton />\n  <RadioButton selected />\n</Group>"
+      }
+    ],
+    "wcag": "Selected state uses brand color (theme.interactiveColor) as 5px border which must meet ≥3:1 contrast vs background. Label text (#25252a) meets ≥4.5:1 contrast vs white background. Disabled states use #a1b0b7 and #ebf0f5 which meet minimum contrast requirements. Keyboard accessible with Space/Enter keys."
+  },
+  "Slider": {
+    "description": "Used for selecting a value in a range. Supports single value selection or range selection with two thumbs. 8px track height with optional marks and tooltips.",
+    "import": "import { Slider } from './primitives';",
+    "props": {
+      "value": {
+        "type": "number",
+        "required": false,
+        "description": "Controlled value for single slider"
+      },
+      "defaultValue": {
+        "type": "number",
+        "required": false,
+        "default": 0,
+        "description": "Default value for single slider (uncontrolled)"
+      },
+      "min": {
+        "type": "number",
+        "required": false,
+        "default": 0,
+        "description": "Minimum value"
+      },
+      "max": {
+        "type": "number",
+        "required": false,
+        "default": 100,
+        "description": "Maximum value"
+      },
+      "step": {
+        "type": "number",
+        "required": false,
+        "default": 1,
+        "description": "Step increment for value changes"
+      },
+      "disabled": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Disables the slider interaction"
+      },
+      "marks": {
+        "type": "SliderMark[] | boolean",
+        "required": false,
+        "description": "Show marks along the track. true = auto marks at 0/25/50/75/100, or provide custom SliderMark array"
+      },
+      "showTooltip": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Show tooltip above thumb(s) with current value"
+      },
+      "onChange": {
+        "type": "(value: number) => void",
+        "required": false,
+        "description": "Callback fired during value changes (single slider)"
+      },
+      "onChangeEnd": {
+        "type": "(value: number) => void",
+        "required": false,
+        "description": "Callback fired when dragging ends (single slider)"
+      },
+      "range": {
+        "type": "boolean",
+        "required": false,
+        "default": false,
+        "description": "Enable range selection mode with two thumbs"
+      },
+      "rangeValue": {
+        "type": "[number, number]",
+        "required": false,
+        "description": "Controlled value for range slider [start, end]"
+      },
+      "onRangeChange": {
+        "type": "(value: [number, number]) => void",
+        "required": false,
+        "description": "Callback fired during range changes"
+      },
+      "onRangeChangeEnd": {
+        "type": "(value: [number, number]) => void",
+        "required": false,
+        "description": "Callback fired when dragging ends (range slider)"
+      }
+    },
+    "examples": [
+      {
+        "name": "Basic slider",
+        "code": "(() => {\n  const [value, setValue] = React.useState(40);\n  return (\n    <Stack gap=\"md\" style={{ width: '400px' }}>\n      <Text>Value: {value}</Text>\n      <Slider value={value} onChange={setValue} />\n    </Stack>\n  );\n})()"
+      },
+      {
+        "name": "With tooltip and marks",
+        "code": "(() => {\n  const [value, setValue] = React.useState(50);\n  return (\n    <div style={{ width: '400px' }}>\n      <Slider\n        value={value}\n        onChange={setValue}\n        showTooltip\n        marks\n      />\n    </div>\n  );\n})()"
+      },
+      {
+        "name": "Range slider",
+        "code": "(() => {\n  const [range, setRange] = React.useState([25, 75]);\n  return (\n    <Stack gap=\"md\" style={{ width: '400px' }}>\n      <Text>Range: {range[0]} - {range[1]}</Text>\n      <Slider\n        range\n        rangeValue={range}\n        onRangeChange={setRange}\n      />\n    </Stack>\n  );\n})()"
+      },
+      {
+        "name": "Range with tooltip",
+        "code": "(() => {\n  const [range, setRange] = React.useState([30, 70]);\n  return (\n    <div style={{ width: '400px' }}>\n      <Slider\n        range\n        rangeValue={range}\n        onRangeChange={setRange}\n        showTooltip\n      />\n    </div>\n  );\n})()"
+      },
+      {
+        "name": "Disabled state",
+        "code": "<div style={{ width: '400px' }}><Slider value={40} disabled /></div>"
+      },
+      {
+        "name": "Custom range and step",
+        "code": "(() => {\n  const [value, setValue] = React.useState(50);\n  return (\n    <Stack gap=\"md\">\n      <Text>Value: {value}</Text>\n      <Slider\n        min={0}\n        max={200}\n        step={10}\n        value={value}\n        onChange={setValue}\n        marks={[\n          { value: 0, label: '0' },\n          { value: 50, label: '50' },\n          { value: 100, label: '100' },\n          { value: 150, label: '150' },\n          { value: 200, label: '200' }\n        ]}\n      />\n    </Stack>\n  );\n})()"
+      }
+    ],
+    "wcag": "Track uses #dee5eb background. Filled portion uses brand color (theme.interactiveColor) which must meet ≥3:1 contrast. Disabled state uses #a1b0b7. Thumbs have 2px border and white background for clear visibility. Marks use #a1b0b7 which meets minimum contrast. Interactive and mouse-driven."
+  },
   "Badge": {
-    "description": "Badge component for labels, tags, and status indicators. Brand color variant uses theme brand color.",
+    "description": "Tags are keywords that help label, organize, and categorize objects. Tags should be used to communicate details about content on the page. Fixed 22px height with pill shape (fully rounded).",
     "import": "import { Badge } from './primitives';",
     "props": {
       "children": {
         "type": "ReactNode",
         "required": true,
-        "description": "Badge content"
+        "description": "Tag text content"
       },
-      "color": {
-        "type": "'brand' | 'neutral' | 'success' | 'warning' | 'error'",
+      "variant": {
+        "type": "'positive' | 'light' | 'warning' | 'negative' | 'disabled' | 'section' | 'surface'",
         "required": false,
-        "default": "neutral",
-        "description": "Color variant"
+        "default": "light",
+        "description": "Select from seven variants. Light (blue) should cover the majority of instances while positive, negative and warning tags may be used for special cases. Disabled, section, and surface variants are for specific UI states."
       },
-      "size": {
-        "type": "'sm' | 'md' | 'lg'",
+      "leftIcon": {
+        "type": "ReactNode",
         "required": false,
-        "default": "md",
-        "description": "Badge size"
+        "description": "Optional icon on the left (14px size, supports Tabler icons). There are no restrictions on icon selection."
+      },
+      "rightIcon": {
+        "type": "ReactNode",
+        "required": false,
+        "description": "Optional icon on the right (14px size, supports Tabler icons). There are no restrictions on icon selection."
+      },
+      "count": {
+        "type": "number | string",
+        "required": false,
+        "description": "Shows a count which is always displayed on the right side of the tag as a small pill badge."
+      },
+      "onClick": {
+        "type": "() => void",
+        "required": false,
+        "description": "Optional click handler. All tags support a base state and hover state when clickable."
       }
     },
     "examples": [
       {
-        "name": "Brand badge",
-        "code": "<Badge color=\"brand\">Popular</Badge>"
+        "name": "Tag variants",
+        "code": "<Group gap=\"md\">\n  <Badge variant=\"positive\">Positive</Badge>\n  <Badge variant=\"light\">Light</Badge>\n  <Badge variant=\"warning\">Warning</Badge>\n  <Badge variant=\"negative\">Negative</Badge>\n  <Badge variant=\"disabled\">Disabled</Badge>\n  <Badge variant=\"section\">Section</Badge>\n  <Badge variant=\"surface\">Surface</Badge>\n</Group>"
       },
       {
-        "name": "Success badge",
-        "code": "<Badge color=\"success\">Available</Badge>"
+        "name": "Tags with icons",
+        "code": "<Group gap=\"md\">\n  <Badge variant=\"positive\" leftIcon={<IconPlus size={14} />}>With icon</Badge>\n  <Badge variant=\"light\" leftIcon={<IconPlus size={14} />}>With icon</Badge>\n  <Badge variant=\"warning\" leftIcon={<IconPlus size={14} />}>With icon</Badge>\n</Group>"
+      },
+      {
+        "name": "Tags with count",
+        "code": "<Group gap=\"md\">\n  <Badge variant=\"positive\" count={9}>Tag text</Badge>\n  <Badge variant=\"light\" count={9}>Tag text</Badge>\n  <Badge variant=\"warning\" count={9}>Tag text</Badge>\n  <Badge variant=\"negative\" count={9}>Tag text</Badge>\n</Group>"
+      },
+      {
+        "name": "Clickable tags (hover state)",
+        "code": "<Group gap=\"md\">\n  <Badge variant=\"positive\" onClick={() => console.log('clicked')}>Base</Badge>\n  <Badge variant=\"positive\" onClick={() => console.log('clicked')}>Hover (try it!)</Badge>\n</Group>"
       }
-    ]
+    ],
+    "wcag": "All tag variants meet WCAG AA contrast requirements (≥4.5:1 for text). Positive variant uses #099268 text on #e6fcf5 background. Warning variant uses #f08c00 text on #fff9db background. Negative variant uses #f03e3e text on #fff5f5 background. Hover states maintain accessible contrast."
   },
   "SelectableListItem": {
     "description": "Rich list item component for selectable options with leading/trailing content. Automatically inherits roundness and brand color for selected state.",
@@ -374,7 +919,7 @@
     "examples": [
       {
         "name": "Flight option item",
-        "code": "<SelectableListItem\n  selected\n  onClick={() => console.log('selected')}\n  trailingContent={<Badge color=\"success\">On time</Badge>}\n>\n  <Stack gap=\"xs\">\n    <Text variant=\"heading\">UA 1234</Text>\n    <Text variant=\"body\">San Francisco (SFO) \u2192 New York (JFK)</Text>\n    <Text variant=\"caption\">Departs 9:00 AM</Text>\n  </Stack>\n</SelectableListItem>"
+        "code": "<SelectableListItem\n  selected\n  onClick={() => console.log('selected')}\n  trailingContent={<Badge variant=\"positive\">On time</Badge>}\n>\n  <Stack gap=\"xs\">\n    <Text variant=\"heading\">UA 1234</Text>\n    <Text variant=\"body\">San Francisco (SFO) \u2192 New York (JFK)</Text>\n    <Text variant=\"caption\">Departs 9:00 AM</Text>\n  </Stack>\n</SelectableListItem>"
       },
       {
         "name": "Product option",

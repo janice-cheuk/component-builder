@@ -3,7 +3,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import { generateWidget } from './generate-widget.js';
 
-dotenv.config();
+// Load .env file with override to ensure local .env takes precedence
+dotenv.config({ override: true });
 
 const app = express();
 const PORT = process.env.PORT || 3001;
